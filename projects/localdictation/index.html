@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LocalDictation is Jaryn Weinel’s offline Windows app for typing from speech.">
+  <meta name="theme-color" content="#142d50">
+  <title>LocalDictation | Jaryn Weinel</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="wordmark" href="../../">Jaryn Weinel<span aria-hidden="true">.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="../../#projects">Projects</a>
+        <a href="../../#resume">Resume</a>
+        <a href="../../#contact">Contact</a>
+        <a href="https://github.com/Jaryn2">GitHub</a>
+      </nav>
+    </header>
+    <main id="main">
+      <a class="breadcrumb" href="../../#projects">Back to projects</a>
+      <div class="project-intro">
+        <p class="eyebrow">Windows desktop app</p>
+        <h1>LocalDictation</h1>
+        <p class="intro-copy">Hold a mouse button, speak, and release. LocalDictation turns speech into text on your PC and types it into the field you were using.</p>
+      </div>
+      <div class="project-layout">
+        <aside class="project-nav">
+          <nav aria-label="On this page">
+            <a href="#workflow">How it works</a>
+            <a href="#stack">What I used</a>
+            <a href="#testing">What I tested</a>
+          </nav>
+        </aside>
+        <div class="project-body">
+          <section id="workflow">
+            <h2>How it works</h2>
+            <ol>
+              <li>Click a text field and hold Mouse Button 5 or a configured function key to record.</li>
+              <li>Release the button. The bundled English Whisper model transcribes the recording on the PC.</li>
+              <li>Windows receives the transcript as typed text. If the app detects that you switched windows, it keeps the result available to copy.</li>
+            </ol>
+            <p>The app holds audio in memory while it transcribes. The portable Windows build includes the model and Python runtime.</p>
+          </section>
+          <section id="stack">
+            <h2>What I used</h2>
+            <dl class="stack-list">
+              <div><dt>Python and Tkinter</dt><dd>Desktop controls, settings, and transcript display.</dd></div>
+              <div><dt>faster-whisper</dt><dd>Speech recognition using a local CTranslate2 model.</dd></div>
+              <div><dt>Win32</dt><dd>Global mouse and keyboard shortcuts, focus checks, and text input.</dd></div>
+              <div><dt>PyInstaller</dt><dd>Portable build for 64-bit Windows.</dd></div>
+            </dl>
+          </section>
+          <section id="testing">
+            <h2>What I tested</h2>
+            <p>Six source tests passed on Windows 11. They checked the hold-and-release shortcut, text insertion, focus changes, and the full dictation flow with network connections blocked.</p>
+            <p>The packaged app returned the expected transcript for a synthetic speech sample. I also verified that it loaded the bundled model and could start and stop recording from the mouse shortcut.</p>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <a href="../../#projects">All projects</a>
+      <a href="https://github.com/Jaryn2">GitHub profile</a>
+    </footer>
+  </div>
+</body>
+</html>

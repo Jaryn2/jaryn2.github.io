@@ -5,3 +5,6 @@
 *.pdf binary
 *.png binary
 *.mp4 binary
+
+# Keep the generated Next.js export and data fingerprints byte-for-byte.
+projects/fiberscout/demo/** -text -whitespace

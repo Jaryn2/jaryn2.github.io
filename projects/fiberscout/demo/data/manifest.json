@@ -1,0 +1,17 @@
+{
+  "generatedAt": "2026-09-15T01:06:58.010250+00:00",
+  "files": {
+    "areas.json": {
+      "sha256": "a3a6cc6968bf78daa3af49beaa8ffd9d70a4561be85a7c16bc63acf5d5502767",
+      "bytes": 74656
+    },
+    "geometry.json": {
+      "sha256": "1f5a9572bdc82c42d2815d6abf8ccb5f19c98616c36b7f77bf4c6e65c748d52c",
+      "bytes": 2803434
+    },
+    "evidence.json": {
+      "sha256": "99feafb0a17dece09d6e96b19a16135598e09f5a88e0263d46fffb69977b69b6",
+      "bytes": 14336
+    }
+  }
+}

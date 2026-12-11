@@ -6,6 +6,7 @@ A small static portfolio for GitHub Pages. The home page introduces the projects
 
 - `index.html`: introduction, project list, education, work history, and contact details.
 - `projects/fiberscout/index.html`: FiberScout project page.
+- `projects/localdictation/index.html`: LocalDictation project page.
 - `assets/site.css`: shared layout, colors, and mobile styles.
 - `assets/`: selected project media and a verification summary.
 - `assets/Jaryn-Weinel-Resume.pdf`: downloadable resume.
@@ -33,7 +34,7 @@ Education, employment dates and duties, track and cross country participation, a
 
 The public repository is `Jaryn2/jaryn2.github.io`, at https://jaryn2.github.io. GitHub Pages publishes the root directory of the `codex/portfolio` branch. Pushing to that branch starts a new deployment.
 
-The FiberScout application is a separate project. This portfolio links to its existing public research demo and includes a local saved-scenario walkthrough. It does not run the account API.
+The FiberScout and Stockroom guest builds are served under each project’s `demo/` folder. The portfolio also includes a video of the FiberScout database-backed scenario workflow.
 
 ## Media and project claims
 
@@ -43,10 +44,10 @@ Automated results are recorded in `assets/fiberscout-verification.json`. Do not 
 
 ## September 24 project update
 
-Stockroom, Import Desk, and Source Notes each have a project page with real local screenshots, a stack explanation, a code guide, and a passing GitHub Actions run. These pages are static walkthroughs. Their Java/Python backends are not hosted on GitHub Pages. The main resume download is the software engineering version featuring Stockroom and FiberScout. The new code lives in separate public repositories linked on each page.
+Stockroom, Import Desk, and Source Notes each have a project page with real local screenshots, a stack explanation, a code guide, and a passing GitHub Actions run. These pages are static walkthroughs. Their Java/Python backends are not hosted on GitHub Pages. The resume download is the software engineering version featuring LocalDictation, FiberScout, Stockroom, and USI Pathfinder. The new code lives in separate public repositories linked on each page.
 
 ## Password-free demos
 
-Stockroom, Import Desk, and Source Notes now have interactive demos in each project's `demo/` folder. They open without an account, use sample data in browser storage, and include a reset button. These builds do not connect to the Java/Python servers or a shared database. Their full backends still run locally. The regular portfolio pages work without JavaScript; the interactive demos need JavaScript.
+FiberScout, Stockroom, Import Desk, and Source Notes have interactive demos in each project's `demo/` folder. They open without an account. FiberScout reads a public data snapshot and saves scenario assumptions and notes in the visitor’s browser. The other demos use sample data and provide a reset button. None of these public builds connects to a private database. Their full backends still run locally. The regular portfolio pages work without JavaScript; the interactive demos need JavaScript.
 
-The source and build command are in the private combined project under `projects/scripts/build_public_demos.py`. Rebuild there, then review and publish this repository. Do not rerun the old one-time portfolio export.
+Build FiberScout from its source repository with `python scripts/build_portfolio_demo.py <new-build-folder>`, then copy the output under `projects/fiberscout/demo/`. Build Stockroom from the standalone repository’s `web/` directory with `VITE_PORTFOLIO_DEMO=true` and `npm run build -- --base=./`, then copy its build under `projects/stockroom/demo/`. The combined project’s `projects/scripts/build_public_demos.py` still builds Import Desk and Source Notes.
