@@ -1,6 +1,6 @@
 # Drift | Jaryn Weinel
 
-[Portfolio](https://jaryn2.github.io/) · [Résumé](assets/Jaryn-Weinel-Resume.pdf)
+[Portfolio](https://jarynweinel.com/) · [Résumé](assets/Jaryn-Weinel-Resume.pdf)
 
 This repository serves the static release of a custom WordPress portfolio. It includes the interactive highway, five case studies and four independent demo builds. The source theme, plugin and export tools are maintained separately. WordPress is used for editing and stays off the public server.
 
@@ -20,7 +20,7 @@ Education, employment dates and duties, track and cross country participation, a
 
 ## GitHub Pages
 
-The public repository is `Jaryn2/jaryn2.github.io`, at https://jaryn2.github.io. GitHub Pages publishes the root directory of the `codex/portfolio` branch. Pushing to that branch starts a new deployment.
+The public repository is `Jaryn2/jaryn2.github.io`, served at https://jarynweinel.com/ via the root `CNAME` file. GitHub Pages publishes the root directory of the `codex/portfolio` branch. Pushing to that branch starts a new deployment.
 
 The FiberScout and Stockroom guest builds are served under each project’s `demo/` folder. The portfolio also includes a video of the FiberScout database-backed scenario workflow.
 
