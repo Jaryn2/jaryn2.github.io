@@ -1,0 +1,9 @@
+.DS_Store
+.env*
+*.log
+*.zip
+__pycache__/
+build/
+wp-config.php
+*.sqlite*
+*.sql
