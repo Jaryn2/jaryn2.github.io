@@ -1,30 +1,18 @@
-# Jaryn Weinel's portfolio
+# Drift | Jaryn Weinel
 
-A small static portfolio for GitHub Pages. The home page introduces the projects. Each project can have a separate page with its purpose, implementation, screenshots, and results.
+[Portfolio](https://jaryn2.github.io/) · [Résumé](assets/Jaryn-Weinel-Resume.pdf)
 
-## Files
+This repository serves the static release of a custom WordPress portfolio. It includes the interactive highway, five case studies and four independent demo builds. The source theme, plugin and export tools are maintained separately. WordPress is used for editing and stays off the public server.
 
-- `index.html`: introduction, project list, education, work history, and contact details.
-- `projects/fiberscout/index.html`: FiberScout project page.
-- `projects/localdictation/index.html`: LocalDictation project page.
-- `assets/site.css`: shared layout, colors, and mobile styles.
-- `assets/`: selected project media and a verification summary.
-- `assets/Jaryn-Weinel-Resume.pdf`: downloadable resume.
-- `.nojekyll`: tells GitHub Pages to serve these files directly.
+## Updating the site
 
-There are no packages to install and no database. The pages work without JavaScript.
+1. Edit projects and profile fields in the WordPress development environment.
+2. In the Drift WordPress source checkout, run `python3 scripts/export.py` followed by `python3 scripts/check.py`.
+3. Merge the generated ZIP into the root of this checkout. Keep `.nojekyll` and the existing project demo directories. Check for old URLs if a case study was removed.
+4. Run `python3 -m http.server 4175 --bind 127.0.0.1` in this directory. Open http://127.0.0.1:4175/ to verify the navigation, motion controls, résumé, project screenshots and demos.
+5. Review and commit the intended changes on the publishing branch.
 
-## Preview
-
-From this directory, run `python -m http.server 4175 --bind 127.0.0.1` and open http://127.0.0.1:4175.
-
-## Add another project
-
-1. Create `projects/your-project/index.html`, using the FiberScout page as a starting point.
-2. Keep the shared stylesheet link and update the title, description, headings, and contents.
-3. Add an article to the Projects section of `index.html` and link it to the new page.
-4. Add only the screenshots and files you intend to make public.
-5. Check the links and preview the result before committing and pushing.
+Direct edits to the exported HTML and files under `drift/` can be overwritten by the next export. The original `assets/` paths stay available for older links.
 
 ## Resume information
 
@@ -44,7 +32,7 @@ Automated results are recorded in `assets/fiberscout-verification.json`. Do not 
 
 ## September 24 project update
 
-Stockroom, Import Desk, and Source Notes each have a project page with real local screenshots, a stack explanation, a code guide, and a passing GitHub Actions run. These pages are static walkthroughs. Their Java/Python backends are not hosted on GitHub Pages. The resume download is the software engineering version featuring LocalDictation, FiberScout, Stockroom, and USI Pathfinder. The new code lives in separate public repositories linked on each page.
+Stockroom, Import Desk, and Source Notes each have a project page with real local screenshots, a stack explanation, a code guide, and a passing GitHub Actions run. These pages are static walkthroughs. Their Java/Python backends are not hosted on GitHub Pages. The résumé includes Drift, FiberScout, Stockroom, LocalDictation and USI Pathfinder. The new code lives in separate public repositories linked on each page.
 
 ## Password-free demos
 
