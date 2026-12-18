@@ -2,7 +2,7 @@
 
 A portfolio edited in WordPress and published as static HTML on GitHub Pages. The home page pairs a pointer-controlled pixel highway with five software case studies.
 
-[Portfolio](https://jaryn2.github.io/) · [Installation](START-HERE.md) · [Theme](theme/drift) · [Plugin](plugin/drift-projects) · [Exporter](scripts/export.py)
+[Portfolio](https://jarynweinel.com/) · [Installation](START-HERE.md) · [Theme](theme/drift) · [Plugin](plugin/drift-projects) · [Exporter](scripts/export.py)
 
 ![Drift homepage with a pixel-art car, palm trees and a sunset](theme/drift/screenshot.png)
 
@@ -32,6 +32,8 @@ With WordPress running at the site root, use Python 3.9+ and the standard librar
 python3 scripts/export.py --origin http://localhost:3000
 python3 scripts/check.py
 ```
+
+The default export sets the GitHub Pages custom domain to `jarynweinel.com` in the root `CNAME` file. Use `--public https://jaryn2.github.io` for an export without a custom domain.
 
 The exporter targets these templates with the bundled media and default navigation. Use public URLs for extra media or add the files to the theme. Local Media Library references stop the export. Back up the WordPress database and uploads to preserve dashboard edits.
 

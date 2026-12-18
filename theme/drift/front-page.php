@@ -34,7 +34,7 @@ while($projects->have_posts()): $projects->the_post(); ?>
 </div></article>
 <?php endwhile;wp_reset_postdata();
 if(!$projects->post_count): ?>
-<p><a href="https://jaryn2.github.io/#projects">Visit my project archive <?php echo drift_arrow(); ?></a></p>
+<p><a href="https://jarynweinel.com/#projects">Visit my project archive <?php echo drift_arrow(); ?></a></p>
 <?php endif; ?>
 </div></section>
 <section id="about" class="block split">

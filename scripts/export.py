@@ -40,7 +40,9 @@ def render(origin, public, route):
     html = html.replace(origin + "/wp-content/themes/drift/", "/drift/")
     html = html.replace('property="og:image" content="/drift/', 'property="og:image" content="' + public + '/drift/')
     html = html.replace('href="' + origin + '/', 'href="/').replace(origin, public)
-    html = html.replace('href="' + public + '/projects/', 'href="/projects/')
+    # Existing WordPress entries can still have the original Pages address.
+    for site in (public, "https://jaryn2.github.io", "https://jarynweinel.com"):
+        html = html.replace('href="' + site + '/projects/', 'href="/projects/')
     html = html.replace('rel="canonical" href="/', 'rel="canonical" href="' + public + '/')
     for token in ("localhost", "wp-content/", "wp-json", "wp-admin", "noindex", "preview.chatgpt.site", "127.0.0.1"):
         if token in html:
@@ -53,6 +55,8 @@ def generate(origin, public, folder):
     shutil.copy2(THEME / "style.css", folder / "drift/style.css")
     shutil.copytree(PLUGIN / "media", folder / "drift/media")
     (folder / ".nojekyll").touch()
+    if public == "https://jarynweinel.com":
+        (folder / "CNAME").write_text("jarynweinel.com\n", encoding="ascii")
     home = render(origin, public, "/")
     if "drift-js" not in home:
         raise ValueError("Missing highway script")
@@ -73,7 +77,7 @@ def generate(origin, public, folder):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--origin", default="http://localhost:3000")
-    parser.add_argument("--public", default="https://jaryn2.github.io")
+    parser.add_argument("--public", default="https://jarynweinel.com")
     args = parser.parse_args()
     for url in [args.origin, args.public]:
         parts = urlparse(url)
