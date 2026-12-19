@@ -2,7 +2,7 @@
 
 [Portfolio](https://jarynweinel.com/) · [Résumé](assets/Jaryn-Weinel-Resume.pdf)
 
-This repository serves the static release of a custom WordPress portfolio. It includes the interactive highway, five case studies and four independent demo builds. The source theme, plugin and export tools are maintained separately. WordPress is used for editing and stays off the public server.
+This repository serves the static release of a custom WordPress portfolio. It includes the interactive highway, six case studies and four independent demo builds. See [the Drift case study](https://jarynweinel.com/projects/drift/) and the [WordPress theme, plugin and exporter](https://github.com/Jaryn2/jaryn2.github.io/tree/wordpress-source). WordPress is used for editing and stays off the public server.
 
 ## Updating the site
 

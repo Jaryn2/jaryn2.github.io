@@ -2,7 +2,7 @@
 Theme Name: Drift
 Description: Jaryn Weinel’s interactive pixel highway portfolio. Pair with Drift Projects to edit the case studies.
 Author: Jaryn Weinel
-Version: 1.0.0
+Version: 1.1.0
 Requires PHP: 8.1
 Requires at least: 6.4
 License: GPL-2.0-or-later
@@ -58,8 +58,8 @@ h2 span,.case h1 span{color:var(--pink)}
 .art{display:block;overflow:hidden;background:#130e29}
 .art img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .55s ease}
 .project:hover img{transform:scale(1.032)}
-.project:first-child{grid-column:1/-1;display:grid;grid-template-columns:1.18fr 1fr}
-.project:first-child img{height:100%;object-fit:cover}
+.project:is(:first-child,:nth-child(2):nth-last-child(odd)){grid-column:1/-1;display:grid;grid-template-columns:1.18fr 1fr}
+.project:is(:first-child,:nth-child(2):nth-last-child(odd)) img{height:100%;object-fit:cover}
 .copy{padding:clamp(22px,2.5vw,36px);display:flex;flex-direction:column;flex:1}
 .copy h3,.word{font:400 clamp(38px,4vw,56px)/.95 Pixel,monospace}
 .copy p,.split p,.study,.intro p{color:var(--soft)}
@@ -92,6 +92,7 @@ h2 span,.case h1 span{color:var(--pink)}
 .study h2{font:400 clamp(36px,4vw,54px)/1 Pixel,monospace;color:var(--paper);margin-bottom:22px}
 .study h3{font-size:23px;line-height:1.3;color:var(--paper);margin:32px 0 12px}
 .study p,.study ul,.study details{margin-bottom:1.05em}
+.study .release-steps{padding-left:1.35em;margin:24px 0}.release-steps strong,.study .release-steps li::marker{color:var(--paper)}
 .study li{margin-bottom:10px}
 .study a{color:var(--pop);text-decoration:underline;text-underline-offset:4px}
 .study a:hover{color:var(--paper)}
@@ -104,7 +105,7 @@ h2 span,.case h1 span{color:var(--pink)}
 .study summary{color:var(--paper);font-weight:700}
 .study details[open] summary{margin-bottom:1rem}
 @media(max-width:980px){
- .cards{gap:20px}.project:first-child{grid-template-columns:1fr 1fr}.split{gap:5%}
+ .cards{gap:20px}.project:is(:first-child,:nth-child(2):nth-last-child(odd)){grid-template-columns:1fr 1fr}.split{gap:5%}
  .actions{gap:16px}.primary,.out{font-size:12px}
 }
 @media(max-width:760px){
@@ -113,8 +114,8 @@ h2 span,.case h1 span{color:var(--pink)}
  .identity p{font-size:clamp(14px,4.2vw,24px);letter-spacing:.1em}
  .identity nav,.identity nav ul{column-gap:4vw}.identity nav{padding:0 12px}.identity nav a{font-size:clamp(12px,3.45vw,15px)}
  .dashboard{justify-content:flex-end}.dashboard .place{display:none}
- .cards,.project:first-child,.split{display:flex;flex-direction:column;gap:28px}
- .project:first-child{gap:0}.art img,.project:first-child img{height:auto}.wrap{width:89vw}
+ .cards,.project:is(:first-child,:nth-child(2):nth-last-child(odd)),.split{display:flex;flex-direction:column;gap:28px}
+ .project:is(:first-child,:nth-child(2):nth-last-child(odd)){gap:0}.art img,.project:is(:first-child,:nth-child(2):nth-last-child(odd)) img{height:auto}.wrap{width:89vw}
  .lead{margin-bottom:26px}.copy p{font-size:16px}.actions{gap:17px}
  .split p,.study{font-size:17px}.bottom a{font-size:12px}.bottom div{gap:14px}
  .case{padding-block:45px}.inner-head{padding-block:22px}.end{padding:48px 0 28px}
