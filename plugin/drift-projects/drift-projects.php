@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Drift Projects
  * Description: Publish case studies with demos, source links and technology lists. Includes an optional import under Projects.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Requires PHP: 8.1
  * License: GPL-2.0-or-later
  */
@@ -15,7 +15,7 @@ function register(): void {
         'labels' => [
             'name' => 'Projects', 'singular_name' => 'Project', 'add_new_item' => 'Add project',
             'edit_item' => 'Edit project', 'all_items' => 'All projects', 'view_item' => 'View project',
-            'not_found' => 'No projects yet. Use Projects → Import portfolio to load the five original projects.'
+            'not_found' => 'No projects yet. Use Projects → Import portfolio to load the original projects.'
         ],
         'public' => true, 'show_in_rest' => true, 'menu_icon' => 'dashicons-portfolio',
         'supports' => ['title','editor','excerpt','thumbnail','revisions','page-attributes'],
@@ -53,7 +53,7 @@ add_action('save_post_drift_project', function($id){
 // Keep the source HTML portable while serving bundled screenshots and captions locally.
 add_filter('the_content',function($html){
     if(get_post_type()!=='drift_project')return $html;
-    return preg_replace_callback('~https://jaryn2\.github\.io/assets/([a-zA-Z0-9_/-]+\.(?:png|mp4|vtt|json))~',
+    return preg_replace_callback('~https://(?:jaryn2\.github\.io/assets|jarynweinel\.com/drift/media)/([a-zA-Z0-9_/-]+\.(?:png|mp4|vtt|json))~',
         static function($matches){
             $rel='media/'.$matches[1];
             return is_file(__DIR__.'/'.$rel)?esc_url(plugins_url($rel,__FILE__)):$matches[0];
@@ -68,7 +68,7 @@ function import_projects(): int {
         $id=wp_insert_post(wp_slash([
             'post_type'=>'drift_project','post_status'=>'publish','post_title'=>$p['name'],
             'post_name'=>$p['slug'],'post_excerpt'=>$p['description'],'post_content'=>$p['content'],
-            'menu_order'=>($i+1)*10,
+            'menu_order'=>(int) ($p['order'] ?? ($i+1)*10),
         ]),true);
         if(is_wp_error($id))wp_die(esc_html($id->get_error_message()));
         foreach(fields() as $key=>$label)update_post_meta($id,'_drift_'.$key,$p[$key]);
@@ -84,7 +84,7 @@ add_action('admin_menu',function(){
             check_admin_referer('drift_import');
             printf('<div class="notice notice-success"><p>Published %d new projects.</p></div>',import_projects());
         }
-        echo '<p>Publish Jaryn’s five case studies. Existing projects with the same slugs are skipped.</p><form method="post">';
+        echo '<p>Publish Jaryn’s case studies. Existing projects with the same slugs are skipped.</p><form method="post">';
         wp_nonce_field('drift_import');
         submit_button('Import and publish projects','primary','drift_import');
         echo '</form></div>';

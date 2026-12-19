@@ -23,8 +23,8 @@ function drift_defaults(){
         'story'=>'Some of my favorite projects start with work I’ve done away from the keyboard. Picking orders at Frito-Lay led me to build Stockroom. At DUCO Resale, I co-own the business and maintain our online store.',
         'education'=>'University of Southern Indiana · B.S. Computer Science · Expected December 2027',
         'history'=>'I studied at Purdue from 2023 to 2025 and competed in track and cross country at both Purdue and USI.',
-        'web'=>'HTML, CSS, TypeScript, React, Next.js',
-        'backend'=>'Java, Python, C#, Spring Boot, FastAPI, ASP.NET Core',
+        'web'=>'WordPress, HTML, CSS, JavaScript, TypeScript, React, Next.js',
+        'backend'=>'PHP, Java, Python, C#, Spring Boot, FastAPI, ASP.NET Core',
         'tools'=>'SQL, PostgreSQL, PostGIS, Git, GitHub Actions, Docker'
     ];
 }
@@ -85,6 +85,6 @@ function drift_arrow(){
 function drift_project_art(){
     $slug=get_post_field('post_name',get_the_ID());
     if(has_post_thumbnail()){the_post_thumbnail('large',['loading'=>'lazy']);return;}
-    $name=in_array($slug,['fiberscout','import-desk','localdictation','stockroom','source-notes'],true)?$slug:'cover';
+    $name=in_array($slug,['drift','fiberscout','import-desk','localdictation','stockroom','source-notes'],true)?$slug:'cover';
     echo '<img loading="lazy" width="640" height="360" src="'.esc_url(drift_asset('images/'.$name.'.png')).'" alt="">';
 }

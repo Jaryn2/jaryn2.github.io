@@ -1,8 +1,8 @@
 # Drift
 
-A portfolio edited in WordPress and published as static HTML on GitHub Pages. The home page pairs a pointer-controlled pixel highway with five software case studies.
+A portfolio edited in WordPress and published as static HTML on GitHub Pages. The home page pairs a pointer-controlled pixel highway with six case studies.
 
-[Portfolio](https://jarynweinel.com/) · [Installation](START-HERE.md) · [Theme](theme/drift) · [Plugin](plugin/drift-projects) · [Exporter](scripts/export.py)
+[Portfolio](https://jarynweinel.com/) · [How I built Drift](https://jarynweinel.com/projects/drift/) · [Installation](START-HERE.md) · [Theme](theme/drift) · [Plugin](plugin/drift-projects) · [Exporter](scripts/export.py)
 
 ![Drift homepage with a pixel-art car, palm trees and a sunset](theme/drift/screenshot.png)
 

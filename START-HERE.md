@@ -9,7 +9,7 @@ Use a self-hosted WordPress installation or a plan that permits custom theme and
 1. Extract the outer Drift-WordPress.zip once. Leave both inner ZIP files intact.
 2. In WordPress, go to Plugins → Add Plugin → Upload Plugin and select drift-projects.zip. Install and activate it.
 3. Go to Appearance → Themes → Add Theme → Upload Theme. Select drift.zip, install and activate it.
-4. Under Projects → Import portfolio, choose **Import and publish projects** when you are ready to publish the five entries on that installation. The importer skips existing slugs. Complete this step on a staging site first if you want to review privately.
+4. Under Projects → Import portfolio, choose **Import and publish projects** when you are ready to publish the six entries on that installation. The importer skips existing slugs. Complete this step on a staging site first if you want to review privately.
 5. On a fresh site, choose Settings → Permalinks → Post name and save. Keep an existing site's permalink structure if you are already using one. The theme supplies the front page automatically.
 6. Set the site title in Settings → General. Review the contact details, career goals, graduation date, résumé, project links and mobile layout before sharing. Check Settings → Reading for search engine visibility when you launch.
 
@@ -17,7 +17,7 @@ Use a self-hosted WordPress installation or a plan that permits custom theme and
 
 - Under Appearance → Customize → Portfolio details, edit the introduction, education, skills, location, GitHub, LinkedIn and email. Replace the résumé by uploading a PDF to Media and pasting its file URL in Resume. An empty URL uses the included PDF.
 - Use Projects → All projects to edit a case study. The title and excerpt appear on the homepage. Use the editor for the full text. The Project links and tools panel holds the technology list, demo and repository URLs.
-- Set the project order to choose which appears first. The lowest number gets the large featured position. The original projects use 10 through 50. Give a new entry a higher number to append it.
+- Set the project order to choose which appears first. The lowest number gets the large featured position. Drift uses 5 and the other projects use 10 through 50. Give a new entry a higher number to append it.
 - Set a 16∶9 featured image to replace an illustrated cover. The existing covers are matched by slug. Changing a slug also changes the permalink and may require a redirect.
 - The default navigation links work out of the box. An optional custom menu can replace them under Appearance → Menus → Drift navigation.
 
