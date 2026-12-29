@@ -138,3 +138,17 @@ h2 span,.case h1 span{color:var(--pink)}
 .timing .task{font:var(--mono);font-size:14px}
 .timing:target{scroll-margin-top:24px}
 @media(max-width:420px){.timing .pair{font-size:clamp(22px,7vw,29px)}}
+
+/* Tilekin integration reference */
+.study .tilekin-api{scroll-margin-top:20px;padding:32px 0 18px}
+.tilekin-api .version{display:block;color:var(--pop);font:var(--mono);letter-spacing:.07em;text-transform:uppercase;margin-bottom:12px}
+.tilekin-api figure a{display:block;cursor:zoom-in}
+.tilekin-api details{border-left:3px solid var(--pink);border-radius:5px}
+.tilekin-api summary{font-size:1rem}
+.tilekin-api code,.tilekin-api .references{font:var(--mono)}
+.tilekin-api .routes{margin:0 0 18px}
+.tilekin-api .routes div{display:grid;grid-template-columns:43% 1fr;gap:6px;border-top:1px solid var(--border);padding:10px 0}
+.tilekin-api .routes dt,.tilekin-api .routes dd{margin:0;line-height:1.25;min-width:0}
+.tilekin-api .routes dt{color:var(--pop)}
+.tilekin-api .references{display:flex;gap:16px 26px;flex-wrap:wrap}
+@media(max-width:680px){.tilekin-api .routes div{grid-template-columns:1fr}.tilekin-api code{font-size:13px}}
