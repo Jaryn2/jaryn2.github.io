@@ -31,6 +31,9 @@ while($projects->have_posts()): $projects->the_post(); ?>
 <p><?php echo esc_html(get_the_excerpt()); ?></p>
 <?php drift_tags(get_post_meta(get_the_ID(),'_drift_stack',true)); ?>
 <div class="actions"><a class="primary" href="<?php the_permalink(); ?>">View project <span aria-hidden="true">→</span></a><?php drift_links(); ?></div>
+<?php if($result=drift_benchmark()): ?>
+<a class="result-link" href="<?php echo esc_url(get_permalink().'#performance'); ?>"><span><?php echo esc_html($result['task']); ?></span><strong><?php echo esc_html($result['before'].' → '.$result['after']); ?></strong></a>
+<?php endif; ?>
 </div></article>
 <?php endwhile;wp_reset_postdata();
 if(!$projects->post_count): ?>

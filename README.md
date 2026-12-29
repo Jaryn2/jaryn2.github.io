@@ -1,10 +1,12 @@
 # Drift
 
-A portfolio edited in WordPress and published as static HTML on GitHub Pages. The home page pairs a pointer-controlled pixel highway with six case studies.
+A portfolio edited in WordPress and published as static HTML on GitHub Pages. The home page pairs a pointer-controlled pixel highway with seven case studies.
 
 [Portfolio](https://jarynweinel.com/) · [How I built Drift](https://jarynweinel.com/projects/drift/) · [Installation](START-HERE.md) · [Theme](theme/drift) · [Plugin](plugin/drift-projects) · [Exporter](scripts/export.py)
 
 ![Drift homepage with a pixel-art car, palm trees and a sunset](theme/drift/screenshot.png)
+
+[Performance measurements and verification](PERFORMANCE.md)
 
 ## How it works
 
@@ -50,3 +52,7 @@ Open http://127.0.0.1:4175/ and check the résumé, mobile navigation, pause but
 ## Credits and licensing
 
 Developed with AI coding assistance. Theme and plugin code are GPL-2.0-or-later. Font licenses are included under [assets/fonts](theme/drift/assets/fonts). The résumé, personal information and project content belong to their respective owners. Replace them before adapting the portfolio for someone else.
+
+## Updating the project results
+
+The theme reads benchmarks.json by project slug. Update the measurement, task, scope and method together. Import the USI Pathfinder entry from Projects → Import portfolio on an existing installation. The importer skips existing slugs, so preserve edits to those posts when updating historical test notes. Export the site again and keep the four demo directories.

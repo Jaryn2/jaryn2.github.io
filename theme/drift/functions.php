@@ -82,9 +82,21 @@ function drift_links(){
 function drift_arrow(){
     return '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>';
 }
+function drift_benchmark(){
+    static $results;
+    if(!isset($results)){
+        $results=json_decode(file_get_contents(get_theme_file_path('benchmarks.json')),true);
+    }
+    return $results[get_post_field('post_name',get_the_ID())] ?? null;
+}
+
 function drift_project_art(){
     $slug=get_post_field('post_name',get_the_ID());
     if(has_post_thumbnail()){the_post_thumbnail('large',['loading'=>'lazy']);return;}
+    if($slug==='usi-pathfinder'){
+        echo '<img loading="lazy" width="640" height="360" src="'.esc_url(drift_asset('images/usi-pathfinder.svg')).'" alt="">';
+        return;
+    }
     $name=in_array($slug,['drift','fiberscout','import-desk','localdictation','stockroom','source-notes'],true)?$slug:'cover';
     echo '<img loading="lazy" width="640" height="360" src="'.esc_url(drift_asset('images/'.$name.'.png')).'" alt="">';
 }

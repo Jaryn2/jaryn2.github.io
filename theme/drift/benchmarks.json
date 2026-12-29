@@ -1,0 +1,65 @@
+{
+  "drift": {
+    "task": "Frame time without steering",
+    "before": "9.98 ms",
+    "after": "1.79 ms",
+    "title": "Drawing the highway",
+    "explanation": "I cached the mountains, grid, road and palms while the pointer is at rest. The stars and lane markings still move. While steering, grouping solid shapes cut frame time from 33.29 to 23.64 ms.",
+    "method": "Median of 31 frames per version on a 960 × 540 Node canvas. I compared 84 frames across seven sizes pixel by pixel. Browser performance varies.",
+    "notes": "https://github.com/Jaryn2/jaryn2.github.io/blob/wordpress-source/PERFORMANCE.md"
+  },
+  "fiberscout": {
+    "task": "Nine cost estimates",
+    "before": "12.89 µs",
+    "after": "3.13 µs",
+    "title": "Comparing build costs",
+    "explanation": "I kept scenario values as numbers instead of turning them back into form text for each calculation. The form and the comparison grid share the same checks for invalid values.",
+    "method": "Median of 15 batches in Node.js. I checked 1,500 sets of inputs, including missing or invalid numbers. The timing covers the calculation only.",
+    "notes": "https://github.com/Jaryn2/jaryn2.github.io/blob/codex/portfolio/PERFORMANCE.md"
+  },
+  "stockroom": {
+    "task": "Queries for 100 orders",
+    "before": "101",
+    "after": "2",
+    "title": "Loading the order board",
+    "explanation": "The board used to fetch each order’s items separately. I now fetch the order page, then load all its items in one query. Empty orders stay visible, and each order keeps its items in SKU order.",
+    "method": "The median local request fell from 14.29 to 7.67 ms across 25 samples per version. These results cover the Spring Boot service and PostgreSQL. The public demo uses browser data.",
+    "notes": "https://github.com/Jaryn2/stockroom/blob/codex/initial-release/PERFORMANCE.md"
+  },
+  "source-notes": {
+    "task": "Import and read 240 passages",
+    "before": "124 ms",
+    "after": "91 ms",
+    "title": "Indexing a document",
+    "explanation": "I streamed text and line numbers into PostgreSQL and skipped empty buckets when building search vectors. I checked that the new code returned the same quotes and vectors in 250 comparisons.",
+    "method": "Median of 12 local runs per version, alternating the order of the tests. This includes reading back the stored passages and vectors.",
+    "notes": "https://github.com/Jaryn2/source-notes/blob/codex/initial-release/PERFORMANCE.md"
+  },
+  "import-desk": {
+    "task": "Process 2,500 CSV rows",
+    "before": "241 ms",
+    "after": "158 ms",
+    "title": "Importing a mixed file",
+    "explanation": "I reused one database connection for two transactions. One claims the job. The other saves the readings and their rejection report. The worker sends typed arrays in batches of 500 rows.",
+    "method": "Median of 12 local runs per version, alternating test order. The test includes reading back the errors and excludes upload time. A 10,001-row file rolled back without leaving partial data.",
+    "notes": "https://github.com/Jaryn2/import-desk/blob/codex/initial-release/PERFORMANCE.md"
+  },
+  "localdictation": {
+    "task": "Prepare 1,536 characters",
+    "before": "2.51 ms",
+    "after": "0.18 ms",
+    "title": "Preparing Windows input",
+    "explanation": "I built the Unicode keyboard events in one buffer. Before sending each batch, the app still checks that the same field has focus. A simulated window change stopped the next batch.",
+    "method": "Median of 15 runs per version with simulated Windows calls. I measured input preparation separately from speech recognition and typing delays.",
+    "notes": "https://github.com/Jaryn2/jaryn2.github.io/blob/codex/portfolio/PERFORMANCE.md"
+  },
+  "usi-pathfinder": {
+    "task": "1,000 routes with a closure",
+    "before": "9.48 ms",
+    "after": "7.61 ms",
+    "title": "Rerouting around a closure",
+    "explanation": "I gave each connection one lookup key that works in both directions. The route planner can now check whether a path is closed without creating a new key at every step. The index uses extra memory for each edge.",
+    "method": "Median of 15 local runs per version with the Science Center shortcut closed. With all paths open, the same 1,000 trips took about 6.6 ms in both versions.",
+    "notes": "https://github.com/Jaryn2/usi-pathfinder/blob/main/PERFORMANCE.md"
+  }
+}

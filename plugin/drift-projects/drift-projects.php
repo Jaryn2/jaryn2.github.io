@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Drift Projects
  * Description: Publish case studies with demos, source links and technology lists. Includes an optional import under Projects.
- * Version: 1.1.0
+ * Version: 1.2.0
  * Requires PHP: 8.1
  * License: GPL-2.0-or-later
  */
