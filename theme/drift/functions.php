@@ -24,7 +24,7 @@ function drift_defaults(){
         'education'=>'University of Southern Indiana · B.S. Computer Science · Expected December 2027',
         'history'=>'I studied at Purdue from 2023 to 2025 and competed in track and cross country at both Purdue and USI.',
         'web'=>'WordPress, HTML, CSS, JavaScript, TypeScript, React, Next.js',
-        'backend'=>'PHP, Java, Python, C#, Spring Boot, FastAPI, ASP.NET Core',
+        'backend'=>'PHP, Java, Python, C#, Spring Boot, FastAPI, ASP.NET Core, REST APIs, MCP',
         'tools'=>'SQL, PostgreSQL, PostGIS, Git, GitHub Actions, Docker, Unity'
     ];
 }

@@ -7,6 +7,7 @@
 <div class="actions"><?php drift_links(); ?></div>
 </header>
 <div class="study">
+<?php if(get_post_field('post_name',get_the_ID())==='tilekin')get_template_part('tilekin-integrations'); ?>
 <?php if($result=drift_benchmark()): ?>
 <section class="timing" id="performance" aria-labelledby="timing-title">
 <span class="label">Local benchmark</span>
