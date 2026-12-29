@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://jarynweinel.com/drift/assets/images/cover.png">
 <script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"CreativeWork","name":"Drift \u00b7 Jaryn Weinel","url":"https:\/\/jarynweinel.com\/projects\/drift\/","author":{"@type":"Person","name":"Jaryn Weinel","url":"https:\/\/jarynweinel.com\/","sameAs":["https:\/\/github.com\/Jaryn2","https:\/\/www.linkedin.com\/in\/jaryn-weinel-1b5405306\/"]},"description":"The portfolio you\u2019re browsing. See how I built a WordPress theme and plugin, animated the highway and published the site on GitHub Pages."}</script>
 
-<link rel='stylesheet' id='drift-css' href='/drift/style.css?ver=1797719301' media='all' />
+<link rel='stylesheet' id='drift-css' href='/drift/style.css?ver=e9b579a26a63' media='all' />
 
 <link rel="canonical" href="https://jarynweinel.com/projects/drift/" />
 
@@ -27,7 +27,16 @@
 <p>The portfolio you’re browsing. See how I built a WordPress theme and plugin, animated the highway and published the site on GitHub Pages.</p>
 <ul class="tags"><li>WordPress</li><li>PHP</li><li>JavaScript</li><li>Python</li></ul><div class="actions"><a class="out" href="https://github.com/Jaryn2/jaryn2.github.io/tree/wordpress-source" target="_blank" rel="noopener">Source code <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
 </header>
-<div class="study"><section aria-labelledby="theme">
+<div class="study">
+<section class="timing" id="performance" aria-labelledby="timing-title">
+<span class="label">Local benchmark</span>
+<h2 id="timing-title">Drawing the highway</h2>
+<div class="task">Frame time without steering</div>
+<div class="pair"><span>9.98 ms</span><b aria-label="to">→</b><strong>1.79 ms</strong></div>
+<p>I cached the mountains, grid, road and palms while the pointer is at rest. The stars and lane markings still move. While steering, grouping solid shapes cut frame time from 33.29 to 23.64 ms.</p>
+<p class="method">Median of 31 frames per version on a 960 × 540 Node canvas. I compared 84 frames across seven sizes pixel by pixel. Browser performance varies. <a href="https://github.com/Jaryn2/jaryn2.github.io/blob/wordpress-source/PERFORMANCE.md">How I tested it</a></p>
+</section>
+<section aria-labelledby="theme">
 <h2 id="theme">Inside the WordPress theme</h2>
 <p>I wanted to change my résumé, add a project or update a demo link without editing several HTML files. I built a custom PHP theme so I could make those changes in WordPress and still design the homepage down to the last pixel.</p>
 <figure><a href="/drift/media/drift-customizer.png"><img fetchpriority="high" decoding="async" src="/drift/media/drift-customizer.png" width="1344" height="756" alt="WordPress Customizer with the Portfolio details panel beside a preview of the pixel highway."></a><figcaption>My Portfolio details panel in the WordPress Customizer. Changing the Role field updates the line above my name. The Résumé field controls both PDF links.</figcaption></figure>

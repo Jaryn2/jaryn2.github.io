@@ -1,0 +1,24 @@
+Project,Test,Runs,Baseline,1,2,3,4,5,Ratio
+Stockroom,Create an order with 30 items,31,9.1854,7.8655,8.5411,7.5417,8.2857,6.7849,1.35×
+Stockroom,Pick stock for a 30-item order,31,10.9108,11.0685,8.7077,9.2914,9.5131,8.5601,1.27×
+Stockroom,Load the picked order,31,5.8523,5.7959,5.9507,5.7835,6.839,5.8196,1.01×
+Stockroom,Retry the original order request,31,4.7929,5.9567,5.4531,5.3508,6.072,5.3119,0.90×
+Stockroom,"Check health with 5,050 products",31,11.5062,—,—,—,1.6461,3.3385,3.45×
+Import Desk,"Process 2,500 mixed CSV rows and read rejections",5,236.7637,214.4724,222.2967,178.0418,153.2133,154.8953,1.53×
+Import Desk,"Validate 1,000 good rows",9,7.3682,7.4416,5.7146,5.8392,5.8628,2.4413,3.02×
+Source Notes,Import and read back 240 passages,5,84.1769,97.0985,68.5896,69.7778,74.8972,67.0507,1.26×
+Source Notes,Build 240 passage vectors,9,16.2939,16.2931,8.5371,8.1243,8.8458,8.7618,1.86×
+Source Notes,Select quotes with an early full match,9,0.33504,0.33485,0.32527,0.3227,0.08143,0.08252,4.06×
+Source Notes,Score 20 candidates with three models,9,0.70794,0.69177,0.67473,0.54644,0.57541,0.5755,1.23×
+FiberScout,Compute one scenario,15,0.00124,0.00124,0.00123,0.00019,0.00019,0.00021,5.94×
+FiberScout,Calculate a nine-cell sensitivity grid,15,0.01289,0.00796,0.01303,0.00256,0.00252,0.00313,4.12×
+FiberScout,Sort 190 tracts with no filter,15,0.075,0.07485,0.02544,0.02576,0.02603,0.02572,2.92×
+FiberScout,Validate 190 tract boundaries (control),15,0.33367,0.35288,0.36447,0.36058,0.38176,0.34863,0.96×
+FiberScout,Format four dates (control),15,0.00933,0.0097,0.00918,0.0035,0.00358,0.00359,2.60×
+FiberScout,Format 18 dollar amounts (control),15,0.02105,0.02093,0.02087,0.00859,0.02045,0.00958,2.20×
+Drift,Render one frame without steering,31,9.9758,2.8831,2.9504,2.7151,2.886,1.7924,5.57×
+Drift,Render one frame while steering,31,33.2875,32.62,24.0867,23.9266,21.632,23.6425,1.41×
+USI Pathfinder,"1,000 trips with SCI–UC closed",15,9.4805,7.7177,7.6082,8.4037,7.7113,7.6105,1.25×
+USI Pathfinder,"1,000 trips with all paths open",15,6.5569,6.6051,6.5256,7.3552,3.9087,6.5828,1.00×
+LocalDictation,"Prepare 1,536 characters and mock the Windows calls",15,2.5129,1.6442,0.1848,0.0906,0.1841,0.1846,13.61×
+LocalDictation,Join 30 seconds of audio (control),13,1.1831,1.2024,1.4932,1.1941,0.8643,0.8741,1.35×

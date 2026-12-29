@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://jarynweinel.com/drift/assets/images/cover.png">
 <script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"CreativeWork","name":"FiberScout \u00b7 Jaryn Weinel","url":"https:\/\/jarynweinel.com\/projects\/fiberscout\/","author":{"@type":"Person","name":"Jaryn Weinel","url":"https:\/\/jarynweinel.com\/","sameAs":["https:\/\/github.com\/Jaryn2","https:\/\/www.linkedin.com\/in\/jaryn-weinel-1b5405306\/"]},"description":"Explore broadband access across 190 California census tracts. Compare neighborhoods, model a fiber rollout and export a report with its sources."}</script>
 
-<link rel='stylesheet' id='drift-css' href='/drift/style.css?ver=1797719301' media='all' />
+<link rel='stylesheet' id='drift-css' href='/drift/style.css?ver=e9b579a26a63' media='all' />
 
 <link rel="canonical" href="https://jarynweinel.com/projects/fiberscout/" />
 
@@ -27,7 +27,16 @@
 <p>Explore broadband access across 190 California census tracts. Compare neighborhoods, model a fiber rollout and export a report with its sources.</p>
 <ul class="tags"><li>React</li><li>TypeScript</li><li>ASP.NET Core</li><li>PostGIS</li></ul><div class="actions"><a class="out" href="/projects/fiberscout/demo/" target="_blank" rel="noopener">Try demo <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
 </header>
-<div class="study"><section aria-labelledby="overview-title" id="overview">
+<div class="study">
+<section class="timing" id="performance" aria-labelledby="timing-title">
+<span class="label">Local benchmark</span>
+<h2 id="timing-title">Comparing build costs</h2>
+<div class="task">Nine cost estimates</div>
+<div class="pair"><span>12.89 µs</span><b aria-label="to">→</b><strong>3.13 µs</strong></div>
+<p>I kept scenario values as numbers instead of turning them back into form text for each calculation. The form and the comparison grid share the same checks for invalid values.</p>
+<p class="method">Median of 15 batches in Node.js. I checked 1,500 sets of inputs, including missing or invalid numbers. The timing covers the calculation only. <a href="https://github.com/Jaryn2/jaryn2.github.io/blob/codex/portfolio/PERFORMANCE.md">How I tested it</a></p>
+</section>
+<section aria-labelledby="overview-title" id="overview">
 <h2 id="overview-title">Research with a trail back to the source.</h2>
 <figure><img decoding="async" alt="FiberScout tract comparison table" loading="lazy" src="/drift/media/fiberscout-guest.png"/></figure>
 <p>Housing estimates, internet subscriptions, and reported fiber availability describe different things. Comparing them takes more than putting the numbers in the same table.</p>

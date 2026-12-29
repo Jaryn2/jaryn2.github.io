@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://jarynweinel.com/drift/assets/images/cover.png">
 <script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"CreativeWork","name":"LocalDictation \u00b7 Jaryn Weinel","url":"https:\/\/jarynweinel.com\/projects\/localdictation\/","author":{"@type":"Person","name":"Jaryn Weinel","url":"https:\/\/jarynweinel.com\/","sameAs":["https:\/\/github.com\/Jaryn2","https:\/\/www.linkedin.com\/in\/jaryn-weinel-1b5405306\/"]},"description":"Hold a mouse button to dictate into a Windows app. Speech stays on your PC, even when you\u2019re offline."}</script>
 
-<link rel='stylesheet' id='drift-css' href='/drift/style.css?ver=1797719301' media='all' />
+<link rel='stylesheet' id='drift-css' href='/drift/style.css?ver=e9b579a26a63' media='all' />
 
 <link rel="canonical" href="https://jarynweinel.com/projects/localdictation/" />
 
@@ -27,7 +27,16 @@
 <p>Hold a mouse button to dictate into a Windows app. Speech stays on your PC, even when you’re offline.</p>
 <ul class="tags"><li>Python</li><li>faster-whisper</li><li>Win32</li><li>PyInstaller</li></ul><div class="actions"></div>
 </header>
-<div class="study"><section id="workflow">
+<div class="study">
+<section class="timing" id="performance" aria-labelledby="timing-title">
+<span class="label">Local benchmark</span>
+<h2 id="timing-title">Preparing Windows input</h2>
+<div class="task">Prepare 1,536 characters</div>
+<div class="pair"><span>2.51 ms</span><b aria-label="to">→</b><strong>0.18 ms</strong></div>
+<p>I built the Unicode keyboard events in one buffer. Before sending each batch, the app still checks that the same field has focus. A simulated window change stopped the next batch.</p>
+<p class="method">Median of 15 runs per version with simulated Windows calls. I measured input preparation separately from speech recognition and typing delays. <a href="https://github.com/Jaryn2/jaryn2.github.io/blob/codex/portfolio/PERFORMANCE.md">How I tested it</a></p>
+</section>
+<section id="workflow">
 <h2>How it works</h2>
 <ol>
 <li>Click a text field and hold Mouse Button 5 or a configured function key to record.</li>
@@ -59,7 +68,7 @@
 </section>
 <section id="testing">
 <h2>What I tested</h2>
-<p>Six source tests passed on Windows 11. They checked the hold-and-release shortcut, text insertion, focus changes, and the full dictation flow with network connections blocked.</p>
+<p>Six source tests passed on Windows 11 before the performance changes. They checked the hold-and-release shortcut, text insertion, focus changes, and the full dictation flow with network connections blocked.</p>
 <p>The packaged app returned the expected transcript for a synthetic speech sample. I also verified that it loaded the bundled model and could start and stop recording from the mouse shortcut.</p>
 </section>
 </div>

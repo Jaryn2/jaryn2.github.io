@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://jarynweinel.com/drift/assets/images/cover.png">
 <script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"CreativeWork","name":"Import Desk \u00b7 Jaryn Weinel","url":"https:\/\/jarynweinel.com\/projects\/import-desk\/","author":{"@type":"Person","name":"Jaryn Weinel","url":"https:\/\/jarynweinel.com\/","sameAs":["https:\/\/github.com\/Jaryn2","https:\/\/www.linkedin.com\/in\/jaryn-weinel-1b5405306\/"]},"description":"Bring in fleet data from a CSV, see why individual rows failed and retry without duplicating records."}</script>
 
-<link rel='stylesheet' id='drift-css' href='/drift/style.css?ver=1797719301' media='all' />
+<link rel='stylesheet' id='drift-css' href='/drift/style.css?ver=e9b579a26a63' media='all' />
 
 <link rel="canonical" href="https://jarynweinel.com/projects/import-desk/" />
 
@@ -27,7 +27,16 @@
 <p>Bring in fleet data from a CSV, see why individual rows failed and retry without duplicating records.</p>
 <ul class="tags"><li>Python</li><li>FastAPI</li><li>TypeScript</li><li>PostgreSQL</li></ul><div class="actions"><a class="out" href="/projects/import-desk/demo/" target="_blank" rel="noopener">Try demo <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="out" href="https://github.com/Jaryn2/import-desk" target="_blank" rel="noopener">Source code <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
 </header>
-<div class="study"><section id="overview">
+<div class="study">
+<section class="timing" id="performance" aria-labelledby="timing-title">
+<span class="label">Local benchmark</span>
+<h2 id="timing-title">Importing a mixed file</h2>
+<div class="task">Process 2,500 CSV rows</div>
+<div class="pair"><span>241 ms</span><b aria-label="to">→</b><strong>158 ms</strong></div>
+<p>I reused one database connection for two transactions. One claims the job. The other saves the readings and their rejection report. The worker sends typed arrays in batches of 500 rows.</p>
+<p class="method">Median of 12 local runs per version, alternating test order. The test includes reading back the errors and excludes upload time. A 10,001-row file rolled back without leaving partial data. <a href="https://github.com/Jaryn2/import-desk/blob/codex/initial-release/PERFORMANCE.md">How I tested it</a></p>
+</section>
+<section id="overview">
 <h2>A small task, followed through.</h2>
 <p>A report is only as useful as the records behind it. Import Desk uses fictional fleet readings to show what happens when a file contains duplicates, missing fields, invalid dates, or changed values.</p>
 <p>The demo opens with sample data and needs no account. The full app, with its backend and database, can be run from the public repository.</p>
@@ -90,7 +99,7 @@
 </section>
 <section id="checks">
 <h2>Builds and checks that ran.</h2>
-<p>The 21 checks include row validation, duplicate uploads, changed record values, malformed-file rollback, retries, abandoned-job recovery, sign-in, and CSRF protection.</p>
+<p>The original 21 checks included row validation, duplicate uploads, changed record values, malformed-file rollback, retries, abandoned-job recovery, sign-in, and CSRF protection.</p>
 <p>On September 24, 2026, the Docker build and test workflow passed on GitHub. The build checks TypeScript and produces the frontend files. Integration checks use a separate PostgreSQL database.</p>
 <p><a href="https://github.com/Jaryn2/import-desk/actions/runs/36030727399">Open the recorded passing run</a> · <a href="https://github.com/Jaryn2/import-desk/actions/workflows/check.yml">See current checks</a></p>
 </section>

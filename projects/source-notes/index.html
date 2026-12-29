@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://jarynweinel.com/drift/assets/images/cover.png">
 <script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"CreativeWork","name":"Source Notes \u00b7 Jaryn Weinel","url":"https:\/\/jarynweinel.com\/projects\/source-notes\/","author":{"@type":"Person","name":"Jaryn Weinel","url":"https:\/\/jarynweinel.com\/","sameAs":["https:\/\/github.com\/Jaryn2","https:\/\/www.linkedin.com\/in\/jaryn-weinel-1b5405306\/"]},"description":"Search a document, follow an exact quote back to its source and review each note before approving it."}</script>
 
-<link rel='stylesheet' id='drift-css' href='/drift/style.css?ver=1797719301' media='all' />
+<link rel='stylesheet' id='drift-css' href='/drift/style.css?ver=e9b579a26a63' media='all' />
 
 <link rel="canonical" href="https://jarynweinel.com/projects/source-notes/" />
 
@@ -27,7 +27,16 @@
 <p>Search a document, follow an exact quote back to its source and review each note before approving it.</p>
 <ul class="tags"><li>Python</li><li>FastAPI</li><li>React</li><li>pgvector</li></ul><div class="actions"><a class="out" href="/projects/source-notes/demo/" target="_blank" rel="noopener">Try demo <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="out" href="https://github.com/Jaryn2/source-notes" target="_blank" rel="noopener">Source code <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
 </header>
-<div class="study"><section id="overview">
+<div class="study">
+<section class="timing" id="performance" aria-labelledby="timing-title">
+<span class="label">Local benchmark</span>
+<h2 id="timing-title">Indexing a document</h2>
+<div class="task">Import and read 240 passages</div>
+<div class="pair"><span>124 ms</span><b aria-label="to">→</b><strong>91 ms</strong></div>
+<p>I streamed text and line numbers into PostgreSQL and skipped empty buckets when building search vectors. I checked that the new code returned the same quotes and vectors in 250 comparisons.</p>
+<p class="method">Median of 12 local runs per version, alternating the order of the tests. This includes reading back the stored passages and vectors. <a href="https://github.com/Jaryn2/source-notes/blob/codex/initial-release/PERFORMANCE.md">How I tested it</a></p>
+</section>
+<section id="overview">
 <h2>A small task, followed through.</h2>
 <p>A short answer is easier to check when its source is close by. Source Notes searches a small set of text documents and returns exact quotes with links to their original passages.</p>
 <p>The demo opens with sample data and needs no account. The full app, with its backend and database, can be run from the public repository.</p>
@@ -89,7 +98,7 @@
 </section>
 <section id="checks">
 <h2>Builds and checks that ran.</h2>
-<p>The 22 checks cover local retrieval, missing answers, exact citations, repeated request keys, note review, invalid provider responses, and sample prompt-injection attempts. All eight fixed local evaluation questions passed.</p>
+<p>The original 22 checks covered local retrieval, missing answers, exact citations, repeated request keys, note review, invalid provider responses, and sample prompt-injection attempts. All eight fixed local evaluation questions passed.</p>
 <p>On September 24, 2026, the Docker build and test workflow passed on GitHub. The build checks TypeScript and produces the frontend files. Integration checks use a separate PostgreSQL database.</p>
 <p><a href="https://github.com/Jaryn2/source-notes/actions/runs/36030739505">Open the recorded passing run</a> · <a href="https://github.com/Jaryn2/source-notes/actions/workflows/check.yml">See current checks</a></p>
 </section>

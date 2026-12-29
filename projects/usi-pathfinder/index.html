@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#180931">
+<link rel="icon" type="image/svg+xml" href="/drift/assets/images/car.svg"><title>USI Pathfinder · Jaryn Weinel</title>
+
+<meta name="description" content="Find the shortest walk between classes on a sample campus map, close a path and see how the route changes.">
+<meta property="og:title" content="USI Pathfinder · Jaryn Weinel">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jarynweinel.com/projects/usi-pathfinder/">
+<meta property="og:description" content="Find the shortest walk between classes on a sample campus map, close a path and see how the route changes.">
+<meta property="og:image" content="https://jarynweinel.com/drift/assets/images/cover.png">
+<script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"CreativeWork","name":"USI Pathfinder \u00b7 Jaryn Weinel","url":"https:\/\/jarynweinel.com\/projects\/usi-pathfinder\/","author":{"@type":"Person","name":"Jaryn Weinel","url":"https:\/\/jarynweinel.com\/","sameAs":["https:\/\/github.com\/Jaryn2","https:\/\/www.linkedin.com\/in\/jaryn-weinel-1b5405306\/"]},"description":"Find the shortest walk between classes on a sample campus map, close a path and see how the route changes."}</script>
+
+<link rel='stylesheet' id='drift-css' href='/drift/style.css?ver=e9b579a26a63' media='all' />
+
+<link rel="canonical" href="https://jarynweinel.com/projects/usi-pathfinder/" />
+
+</head>
+<body class="wp-singular drift_project-template-default single single-drift_project wp-embed-responsive wp-theme-drift"><a class="skip" href="#main">Skip to content</a>
+<header class="wrap inner-head"><a class="word" href="/">Jaryn Weinel</a>
+<a href="/#projects">All projects</a></header>
+<main class="wrap case" id="main">
+<header class="intro">
+<h1>USI Pathfinder<span>.</span></h1>
+<p>Find the shortest walk between classes on a sample campus map, close a path and see how the route changes.</p>
+<ul class="tags"><li>Python</li><li>Dijkstra</li><li>Graphs</li><li>Unit testing</li></ul><div class="actions"><a class="out" href="https://github.com/Jaryn2/usi-pathfinder" target="_blank" rel="noopener">Source code <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+</header>
+<div class="study">
+<section class="timing" id="performance" aria-labelledby="timing-title">
+<span class="label">Local benchmark</span>
+<h2 id="timing-title">Rerouting around a closure</h2>
+<div class="task">1,000 routes with a closure</div>
+<div class="pair"><span>9.48 ms</span><b aria-label="to">→</b><strong>7.61 ms</strong></div>
+<p>I gave each connection one lookup key that works in both directions. The route planner can now check whether a path is closed without creating a new key at every step. The index uses extra memory for each edge.</p>
+<p class="method">Median of 15 local runs per version with the Science Center shortcut closed. With all paths open, the same 1,000 trips took about 6.6 ms in both versions. <a href="https://github.com/Jaryn2/usi-pathfinder/blob/main/PERFORMANCE.md">How I tested it</a></p>
+</section>
+<section id="example">
+<h2>What if the shortcut closes?</h2>
+<p>On the map for my CS 311 project, the direct walk from the Science Center to University Center takes three minutes. Close that path and the fastest walk goes through the library. It takes five minutes. Reopen the path and the three-minute route returns.</p>
+<p>The class supplied a simplified map with 10 waypoints and 16 connections. The travel times are examples for testing the algorithm.</p>
+</section>
+<section id="algorithm">
+<h2>How the planner works</h2>
+<p>I used Dijkstra’s algorithm with a priority queue. The planner explores the lowest-cost waypoint first, remembers how it got there and skips entries when it has already found a faster route. Closures leave the original travel times intact.</p>
+</section>
+<section id="checking">
+<h2>Checking 4,484 trips</h2>
+<p>I compared the route costs against a separate Floyd-Warshall calculation across 1,000 schedules. Tests covered closed paths, isolated buildings and repeat trips. I also checked that a later route never changed a previously returned path.</p>
+<p>I developed this course project with coding assistance. The performance changes came after submission. The original submission tag is preserved.</p>
+</section></div>
+<a class="primary" href="/#projects">← All projects</a>
+</main><footer class="end" id="contact"><div class="wrap">
+<h2>Get in touch<span>.</span></h2>
+<a class="email" href="mailto:jaryn04@gmail.com">jaryn04@gmail.com <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<div class="bottom">
+<div><a href="https://github.com/Jaryn2">GitHub</a>
+<a href="https://www.linkedin.com/in/jaryn-weinel-1b5405306/">LinkedIn</a>
+</div>
+<a href="/">Home</a>
+</div></div></footer>
+
+</body></html>
