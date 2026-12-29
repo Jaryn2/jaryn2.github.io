@@ -9,7 +9,7 @@ Use a self-hosted WordPress installation or a plan that permits custom theme and
 1. Extract the outer Drift-WordPress.zip once. Leave both inner ZIP files intact.
 2. In WordPress, go to Plugins → Add Plugin → Upload Plugin and select drift-projects.zip. Install and activate it.
 3. Go to Appearance → Themes → Add Theme → Upload Theme. Select drift.zip, install and activate it.
-4. Under Projects → Import portfolio, choose **Import and publish projects** when you are ready to publish the seven entries on that installation. The importer skips existing slugs. Complete this step on a staging site first if you want to review privately.
+4. Under Projects → Import portfolio, choose **Import and publish projects** when you are ready to publish the eight entries on that installation. The importer skips existing slugs. Complete this step on a staging site first if you want to review privately.
 5. On a fresh site, choose Settings → Permalinks → Post name and save. Keep an existing site's permalink structure if you are already using one. The theme supplies the front page automatically.
 6. Set the site title in Settings → General. Review the contact details, career goals, graduation date, résumé, project links and mobile layout before sharing. Check Settings → Reading for search engine visibility when you launch.
 

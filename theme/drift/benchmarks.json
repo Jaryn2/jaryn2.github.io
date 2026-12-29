@@ -61,5 +61,14 @@
     "explanation": "I gave each connection one lookup key that works in both directions. The route planner can now check whether a path is closed without creating a new key at every step. The index uses extra memory for each edge.",
     "method": "Median of 15 local runs per version with the Science Center shortcut closed. With all paths open, the same 1,000 trips took about 6.6 ms in both versions.",
     "notes": "https://github.com/Jaryn2/usi-pathfinder/blob/main/PERFORMANCE.md"
+  },
+  "tilekin": {
+    "task": "12 Classic sprite sheets",
+    "before": "7.39 ms",
+    "after": "5.04 ms",
+    "title": "Drawing 12 sheets in 5 milliseconds",
+    "explanation": "I cached the shape of each edge and reused two pixel buffers as the generator moved from tile to tile. Solid tiles also skip the background hidden underneath them. That cut render time by 32% and reduced the bytes allocated per batch by 65%.",
+    "method": "I timed the C# generator outside Unity on Windows. Each run used 31 samples after warm-up. The numbers are the medians of three runs per version. They exclude editor startup and file export.",
+    "notes": "https://github.com/Jaryn2/Tilekin-Studio/blob/main/PERFORMANCE.md"
   }
 }

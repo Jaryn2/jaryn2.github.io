@@ -25,7 +25,7 @@ function drift_defaults(){
         'history'=>'I studied at Purdue from 2023 to 2025 and competed in track and cross country at both Purdue and USI.',
         'web'=>'WordPress, HTML, CSS, JavaScript, TypeScript, React, Next.js',
         'backend'=>'PHP, Java, Python, C#, Spring Boot, FastAPI, ASP.NET Core',
-        'tools'=>'SQL, PostgreSQL, PostGIS, Git, GitHub Actions, Docker'
+        'tools'=>'SQL, PostgreSQL, PostGIS, Git, GitHub Actions, Docker, Unity'
     ];
 }
 function drift_profile($key){
@@ -97,6 +97,6 @@ function drift_project_art(){
         echo '<img loading="lazy" width="640" height="360" src="'.esc_url(drift_asset('images/usi-pathfinder.svg')).'" alt="">';
         return;
     }
-    $name=in_array($slug,['drift','fiberscout','import-desk','localdictation','stockroom','source-notes'],true)?$slug:'cover';
+    $name=in_array($slug,['drift','fiberscout','import-desk','localdictation','stockroom','source-notes','tilekin'],true)?$slug:'cover';
     echo '<img loading="lazy" width="640" height="360" src="'.esc_url(drift_asset('images/'.$name.'.png')).'" alt="">';
 }
