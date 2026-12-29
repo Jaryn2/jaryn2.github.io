@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#180931">
+<link rel="icon" type="image/svg+xml" href="/drift/assets/images/car.svg"><title>Tilekin Studio · Jaryn Weinel</title>
+
+<meta name="description" content="Turn one pixel art tile into connected terrain for Unity. Preview the edges, test a map and export a brush or sprite sheet.">
+<meta property="og:title" content="Tilekin Studio · Jaryn Weinel">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jarynweinel.com/projects/tilekin/">
+<meta property="og:description" content="Turn one pixel art tile into connected terrain for Unity. Preview the edges, test a map and export a brush or sprite sheet.">
+<meta property="og:image" content="https://jarynweinel.com/drift/assets/images/tilekin.png">
+<script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"CreativeWork","name":"Tilekin Studio \u00b7 Jaryn Weinel","url":"https:\/\/jarynweinel.com\/projects\/tilekin\/","author":{"@type":"Person","name":"Jaryn Weinel","url":"https:\/\/jarynweinel.com\/","sameAs":["https:\/\/github.com\/Jaryn2","https:\/\/www.linkedin.com\/in\/jaryn-weinel-1b5405306\/"]},"description":"Turn one pixel art tile into connected terrain for Unity. Preview the edges, test a map and export a brush or sprite sheet."}</script>
+
+<link rel='stylesheet' id='drift-css' href='/drift/style.css?ver=e9b579a26a63' media='all' />
+
+<link rel="canonical" href="https://jarynweinel.com/projects/tilekin/" />
+
+</head>
+<body class="wp-singular drift_project-template-default single single-drift_project wp-embed-responsive wp-theme-drift"><a class="skip" href="#main">Skip to content</a>
+<header class="wrap inner-head"><a class="word" href="/">Jaryn Weinel</a>
+<a href="/#projects">All projects</a></header>
+<main class="wrap case" id="main">
+<header class="intro">
+<h1>Tilekin Studio<span>.</span></h1>
+<p>Turn one pixel art tile into connected terrain for Unity. Preview the edges, test a map and export a brush or sprite sheet.</p>
+<ul class="tags"><li>C#</li><li>Unity</li><li>.NET</li><li>Pixel art</li></ul><div class="actions"><a class="out" href="https://github.com/Jaryn2/Tilekin-Studio" target="_blank" rel="noopener">Source code <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+</header>
+<div class="study">
+<section class="timing" id="performance" aria-labelledby="timing-title">
+<span class="label">Local benchmark</span>
+<h2 id="timing-title">Drawing 12 sheets in 5 milliseconds</h2>
+<div class="task">12 Classic sprite sheets</div>
+<div class="pair"><span>7.39 ms</span><b aria-label="to">→</b><strong>5.04 ms</strong></div>
+<p>I cached the shape of each edge and reused two pixel buffers as the generator moved from tile to tile. Solid tiles also skip the background hidden underneath them. That cut render time by 32% and reduced the bytes allocated per batch by 65%.</p>
+<p class="method">I timed the C# generator outside Unity on Windows. Each run used 31 samples after warm-up. The numbers are the medians of three runs per version. They exclude editor startup and file export. <a href="https://github.com/Jaryn2/Tilekin-Studio/blob/main/PERFORMANCE.md">How I tested it</a></p>
+</section>
+<section id="terrain">
+<h2>One map, three worlds</h2>
+<p>Draw a patch of grass next to water and the shoreline needs a straight edge. Add another patch around the corner and both tiles may need to change. I built Tilekin so artists can paint the shape of an island while the tool picks the edges.</p>
+<figure><img src="/drift/media/tilekin-islands.png" width="1168" height="288" alt="The same group of islands rendered as grass on water, ice on water and stone on lava."><figcaption>From left to right, the same 12 × 9 map in Clover Cay, Frostfall and Ember Rift.</figcaption></figure>
+</section>
+<section id="connections">
+<h2>How a tile finds its neighbors</h2>
+<p>Each tile checks eight neighbors. That gives 256 possible patterns, but a diagonal only matters when both adjoining sides are connected. Applying that rule leaves 47 distinct shapes. The Classic generator fits them into a 64-tile sheet with room for alternate fills and backgrounds.</p>
+<figure><img loading="lazy" src="/drift/media/tilekin-sheets.png" width="1176" height="384" alt="Three grids of terrain tiles with matching corners, straight edges and center pieces."><figcaption>The three sprite sheets Tilekin used to draw the islands above.</figcaption></figure>
+<p>In the Unity editor, artists can preview transitions, play through a test map and export animated brushes or a PNG. The <a href="https://github.com/Jaryn2/Tilekin-Guide">Tilekin guide</a> walks through the tools.</p>
+</section>
+<section id="verification">
+<h2>Checking every pixel</h2>
+<p>I compared 1,878 sheets from the original and optimized generators. The test covered the 12 presets plus 768 combinations of surfaces, borders, backgrounds and trim. Every pixel matched, including the transparent areas and animation frames.</p>
+</section></div>
+<a class="primary" href="/#projects">← All projects</a>
+</main><footer class="end" id="contact"><div class="wrap">
+<h2>Get in touch<span>.</span></h2>
+<a class="email" href="mailto:jaryn04@gmail.com">jaryn04@gmail.com <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<div class="bottom">
+<div><a href="https://github.com/Jaryn2">GitHub</a>
+<a href="https://www.linkedin.com/in/jaryn-weinel-1b5405306/">LinkedIn</a>
+</div>
+<a href="/">Home</a>
+</div></div></footer>
+
+</body></html>

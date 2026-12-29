@@ -15,16 +15,19 @@ I reduced canvas calls by joining adjacent grid pixels and drawing palm leaves a
 
 The test runs the actual drive.js against a Node canvas. I advanced the frame clock by 34 ms and measured the time spent drawing, excluding frame waits. I used 61 measured frames per first-pass version and 31 per follow-up version, after warm-up. All 84 sampled frames matched pixel for pixel across seven screen sizes. Browser speed depends on the device and graphics driver.
 
-## Six more projects
+## Seven more projects
 
 | Project | Local measurement | What changed |
 |---|---|---|
+| [Tilekin Studio](https://github.com/Jaryn2/Tilekin-Studio/blob/main/PERFORMANCE.md) | 7.39 → 5.04 ms for 12 Classic sprite sheets | I reused pixel buffers and cached edge shapes. Managed allocations fell from 2,295,840 to 811,872 bytes. All 1,878 test sheets matched. |
 | [Stockroom](https://github.com/Jaryn2/stockroom/blob/codex/initial-release/PERFORMANCE.md) | 101 → 2 database queries for 100 orders | I loaded the orders and their items in two reads. The first-pass HTTP median fell from 14.29 to 7.67 ms. A later retry test rose from 4.79 to 5.31 ms. |
 | [Import Desk](https://github.com/Jaryn2/import-desk/blob/codex/initial-release/PERFORMANCE.md) | 241.07 → 158.06 ms for 2,500 rows | I reused one database connection across transactions and sent typed arrays in batches. |
 | [Source Notes](https://github.com/Jaryn2/source-notes/blob/codex/initial-release/PERFORMANCE.md) | 123.86 → 90.80 ms for 240 passages | I streamed chunks into PostgreSQL and skipped empty buckets when building vectors. |
 | [FiberScout](https://jarynweinel.com/projects/fiberscout/#performance) | 12.89 → 3.13 µs for nine estimates | I avoided converting numbers to strings and back while testing nearby build costs and adoption rates. |
 | [LocalDictation](https://jarynweinel.com/projects/localdictation/#performance) | 2.51 → 0.18 ms for 1,536 characters | I prepared Unicode events in a contiguous buffer. The test used simulated input calls and omitted typing delays. |
 | [USI Pathfinder](https://github.com/Jaryn2/usi-pathfinder/blob/main/PERFORMANCE.md) | 9.48 → 7.61 ms for 1,000 routes | I reused connection keys on a sample campus graph with the Science Center shortcut closed. |
+
+The Tilekin test timed the generator outside Unity. It used 31 samples per run and three runs per build. The linked notes include the timing data and reproduction steps.
 
 ## Reading the results
 
