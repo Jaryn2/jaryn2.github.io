@@ -8,6 +8,7 @@
 <p><?php echo esc_html(drift_profile('role')); ?></p>
 <h1><?php echo esc_html(drift_profile('name')); ?></h1>
 <nav aria-label="Portfolio">
+<a href="/engineering/">Recruiter view</a>
 <?php if(has_nav_menu('hero')){wp_nav_menu(['theme_location'=>'hero','container'=>false,'depth'=>1]);}else{ ?>
 <a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="<?php echo esc_url(drift_profile('resume')); ?>" target="_blank" rel="noopener">Résumé <?php echo drift_arrow(); ?></a>
 <?php } ?>

@@ -68,6 +68,8 @@ def generate(origin, public, folder):
         dest = folder / route.strip("/") / "index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(render(origin, public, route), encoding="utf-8")
+    shutil.copytree(ROOT / "engineering", folder / "engineering")
+    shutil.copytree(ROOT / "demos", folder / "projects", dirs_exist_ok=True)
     # Keep the established PDF URL working for existing application links.
     (folder / "assets").mkdir()
     shutil.copy2(THEME / "assets/Jaryn-Weinel-Resume.pdf", folder / "assets")

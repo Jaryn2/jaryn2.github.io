@@ -19,7 +19,7 @@ function drift_defaults(){
         'github'=>'https://github.com/Jaryn2',
         'linkedin'=>'https://www.linkedin.com/in/jaryn-weinel-1b5405306/',
         'resume'=>'',
-        'bio'=>'I’m a computer science senior at the University of Southern Indiana. My focus is software engineering, and I’m minoring in computer information systems. I’m looking for an entry-level role or internship in web development, backend engineering or IT.',
+        'bio'=>'I’m a computer science senior at the University of Southern Indiana. My focus is software engineering, and I’m minoring in computer information systems. I’m looking for a software engineering internship and open to relocating nationwide.',
         'story'=>'Some of my favorite projects start with work I’ve done away from the keyboard. Picking orders at Frito-Lay led me to build Stockroom. At DUCO Resale, I co-own the business and maintain our online store.',
         'education'=>'University of Southern Indiana · B.S. Computer Science · Expected December 2027',
         'history'=>'I studied at Purdue from 2023 to 2025 and competed in track and cross country at both Purdue and USI.',

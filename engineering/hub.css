@@ -1,0 +1,299 @@
+header,
+main {
+  width: min(1120px, 92%);
+  margin: auto;
+}
+header,
+nav,
+header > a,
+nav a {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+header {
+  justify-content: space-between;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+header > a {
+  font-size: 21px;
+  font-weight: bold;
+  color: var(--paper);
+}
+nav {
+  gap: 10px 18px;
+}
+nav a {
+  min-height: 44px;
+}
+a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--pop);
+}
+a:hover {
+  color: white;
+}
+h1,
+h2 {
+  font:
+    normal clamp(54px, 6vw, 84px)/0.96 Pixel,
+    sans-serif;
+  letter-spacing: normal;
+  margin: 10px 0;
+}
+h1 span,
+small {
+  color: var(--pop);
+}
+h2 {
+  font-size: clamp(39px, 4vw, 56px);
+}
+h3 {
+  font:
+    700 21px/1.3 DM,
+    sans-serif;
+  margin: 22px 0 12px;
+}
+small,
+.meter,
+em,
+footer {
+  font: var(--mono);
+}
+p,
+ol,
+footer {
+  color: var(--soft);
+  max-width: 72ch;
+  margin: 10px 0 16px;
+}
+p {
+  font-size: 17px;
+}
+li {
+  margin: 10px 0;
+}
+.introbox {
+  padding: 38px 0 14px;
+}
+button,
+.go {
+  padding: 9px 16px;
+  color: var(--paper);
+  background: #211634;
+  border: 1px solid #76568c;
+  font:
+    600 16px/1.45 DM,
+    sans-serif;
+  cursor: pointer;
+  border-radius: 8px;
+  min-height: 46px;
+  text-decoration: none;
+}
+button:hover {
+  border-color: var(--pop);
+}
+.go,
+.go:hover,
+#filters button[aria-pressed="true"] {
+  background: var(--pop);
+  color: var(--base);
+  border-color: var(--pop);
+}
+button[aria-pressed="true"] {
+  background: #362142;
+  border-color: var(--pop);
+  color: var(--pop);
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid #72f6e6;
+  outline-offset: 4px;
+}
+#filters {
+  gap: 8px;
+}
+.columns,
+.walk {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(0, 2.35fr);
+  gap: 24px;
+  margin: 22px 0;
+  align-items: start;
+}
+#list {
+  display: grid;
+  gap: 8px;
+}
+#list button {
+  text-align: left;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  border-radius: 10px;
+  padding: 12px;
+  min-width: 0;
+}
+#list img {
+  object-fit: cover;
+  border-radius: 5px;
+}
+em {
+  display: block;
+  font-size: 13px;
+  color: var(--soft);
+}
+article {
+  padding: clamp(16px, 3vw, 34px);
+  border: 1px solid var(--border);
+  background: #1b112f;
+  border-radius: 14px;
+}
+.flow {
+  gap: 8px;
+}
+.flow button {
+  flex: 1;
+}
+.flow span {
+  color: var(--pop);
+}
+#explain {
+  min-height: 3.2em;
+}
+.meter {
+  display: grid;
+  grid-template-columns: 62px 1fr 85px;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+}
+.meter b {
+  text-align: right;
+}
+.meter div {
+  background: var(--border);
+}
+.meter i {
+  display: block;
+  height: 12px;
+  background: var(--pink);
+}
+.meter + .meter i {
+  background: #80dccd;
+}
+details {
+  border-top: 1px solid var(--border);
+  margin-top: 16px;
+}
+summary {
+  cursor: pointer;
+  color: var(--pop);
+  padding: 12px 0;
+}
+video {
+  width: 100%;
+  border-radius: 7px;
+}
+section,
+footer {
+  padding: 34px 0;
+  border-top: 1px solid var(--border);
+}
+.walk {
+  grid-template-columns: minmax(0, 1.5fr) 1fr;
+}
+pre {
+  background: #211634;
+  padding: 18px 6px;
+  border-radius: 10px;
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+code span {
+  display: block;
+  padding: 5px 8px;
+  font: var(--mono);
+}
+.hot {
+  background: #ffbd77;
+  color: #100a21;
+}
+output {
+  display: block;
+  min-height: 110px;
+}
+.scrolltable {
+  overflow: auto;
+}
+table {
+  border-collapse: collapse;
+  text-align: left;
+  width: 100%;
+  font-size: 16px;
+}
+td,
+th {
+  border-bottom: 1px solid var(--border);
+  padding: 12px 14px 12px 0;
+}
+td:first-child,
+td:last-child {
+  white-space: nowrap;
+}
+@media (max-width: 800px) {
+  .columns,
+  .walk {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  #list {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow: auto;
+    padding: 8px;
+  }
+  #list button {
+    flex: none;
+  }
+  #list img {
+    width: 50px;
+    height: 42px;
+  }
+  .flow span {
+    display: none;
+  }
+  .flow button {
+    flex: auto;
+    padding: 9px;
+  }
+  #filters button {
+    padding: 8px 10px;
+  }
+  .introbox {
+    padding-top: 22px;
+  }
+  header {
+    gap: 8px;
+  }
+  header nav {
+    font-size: 16px;
+  }
+  output {
+    min-height: 0;
+    margin-bottom: 12px;
+  }
+  .meter {
+    grid-template-columns: 50px 1fr 78px;
+  }
+  .go {
+    padding: 8px 12px;
+  }
+}

@@ -56,3 +56,9 @@ Developed with AI coding assistance. Theme and plugin code are GPL-2.0-or-later.
 ## Updating the project results
 
 The theme reads benchmarks.json by project slug. Update the measurement, task, scope and method together. Import the USI Pathfinder entry from Projects → Import portfolio on an existing installation. The importer skips existing slugs, so preserve edits to those posts when updating historical test notes. Export the site again and keep the five demo directories.
+
+## Engineering view
+
+The site root hosts /engineering/ and /projects/ alongside /drift/. The engineering folder contains the interactive walkthrough, structured project data and two captioned videos. The demos folder contains the course graph and the standalone survey planner. The static exporter includes these folders. Keep the existing React and Next demo builds when merging the archive. The PHP templates link to the same routes, so a WordPress host needs those static paths too.
+
+After exporting, run python scripts/check.py. Compare the two résumé URLs and step through the filters at 320 and 1280 pixels. When a benchmark changes, update both the case study and engineering/data.js with the same workload and test notes.

@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.000
+A 16 by 9 grid starts with a meadow island.
+
+00:00:03.000 --> 00:00:06.000
+Generate a new terrain layout.
+
+00:00:06.000 --> 00:00:09.000
+Change the palette without moving the coast.
+
+00:00:09.000 --> 00:00:12.000
+Paint five cells. The neighboring edges change automatically.

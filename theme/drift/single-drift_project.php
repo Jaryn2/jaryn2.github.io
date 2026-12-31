@@ -4,7 +4,7 @@
 <h1><?php the_title(); ?><span>.</span></h1>
 <p><?php echo esc_html(get_the_excerpt()); ?></p>
 <?php drift_tags(get_post_meta(get_the_ID(),'_drift_stack',true)); ?>
-<div class="actions"><?php drift_links(); ?></div>
+<div class="actions"><?php drift_links(); if(get_post_field('post_name',get_the_ID())==='fiberscout'): ?><a class="out" href="/projects/fiberscout/demo/route/">Plan a survey →</a><?php endif; ?></div>
 </header>
 <div class="study">
 <?php if(get_post_field('post_name',get_the_ID())==='tilekin')get_template_part('tilekin-integrations'); ?>
