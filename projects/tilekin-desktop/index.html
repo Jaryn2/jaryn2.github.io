@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#180931">
+<link rel="icon" type="image/svg+xml" href="/drift/assets/images/car.svg"><title>Tilekin Desktop · Jaryn Weinel</title>
+
+<meta name="description" content="Draw one pixel art tile and turn it into connected terrain for 10 game engines. I built this standalone editor in Rust and shipped it on Windows, macOS and Linux.">
+<meta property="og:title" content="Tilekin Desktop · Jaryn Weinel">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jarynweinel.com/projects/tilekin-desktop/">
+<meta property="og:description" content="Draw one pixel art tile and turn it into connected terrain for 10 game engines. I built this standalone editor in Rust and shipped it on Windows, macOS and Linux.">
+<meta property="og:image" content="https://jarynweinel.com/drift/assets/images/tilekin-desktop.png">
+<script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"CreativeWork","name":"Tilekin Desktop \u00b7 Jaryn Weinel","url":"https:\/\/jarynweinel.com\/projects\/tilekin-desktop\/","author":{"@type":"Person","name":"Jaryn Weinel","url":"https:\/\/jarynweinel.com\/","sameAs":["https:\/\/github.com\/Jaryn2","https:\/\/www.linkedin.com\/in\/jaryn-weinel-1b5405306\/"]},"description":"Draw one pixel art tile and turn it into connected terrain for 10 game engines. I built this standalone editor in Rust and shipped it on Windows, macOS and Linux."}</script>
+
+<link rel='stylesheet' id='drift-css' href='/drift/style.css?ver=04e09049a12a' media='all' />
+
+<link rel="canonical" href="https://jarynweinel.com/projects/tilekin-desktop/" />
+
+</head>
+<body class="wp-singular drift_project-template-default single single-drift_project wp-embed-responsive wp-theme-drift"><a class="skip" href="#main">Skip to content</a>
+<header class="wrap inner-head"><a class="word" href="/">Jaryn Weinel</a>
+<a href="/#projects">All projects</a></header>
+<main class="wrap case" id="main">
+<header class="intro">
+<h1>Tilekin Desktop<span>.</span></h1>
+<p>Draw one pixel art tile and turn it into connected terrain for 10 game engines. I built this standalone editor in Rust and shipped it on Windows, macOS and Linux.</p>
+<ul class="tags"><li>Rust</li><li>Tauri</li><li>React</li><li>TypeScript</li></ul><div class="actions"><a class="primary" href="https://github.com/Jaryn2/Tilekin-Desktop/releases/tag/v0.6.0">Download 0.6.0 <span aria-hidden="true">→</span></a><a class="out" href="/projects/tilekin-desktop/demo/" target="_blank" rel="noopener">Try demo <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="out" href="https://github.com/Jaryn2/Tilekin-Desktop" target="_blank" rel="noopener">Source code <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+</header>
+<div class="study">
+<section id="island">
+<h2>One brushstroke, eight neighbors</h2>
+<p>Try cutting a channel through the middle of the island. A single click turns grass into water, but it also exposes the cliffs on both banks. The tricky part was getting those neighboring tiles to change together.</p>
+<p><a href="/projects/tilekin-desktop/demo/">Paint an island in your browser</a> or <a href="https://github.com/Jaryn2/Tilekin-Desktop/releases/tag/v0.6.0">download the desktop preview for Windows, macOS or Linux</a>.</p>
+<figure><a href="/projects/tilekin-desktop/demo/"><img src="/drift/media/desktop-start.png" width="1330" height="850" alt="Open the island demo. The desktop editor shows the Clover Cay map between the terrain library and layer controls."></a><figcaption>The browser demo uses the same terrain solver and a single frame of the Clover Cay tileset. In the editor you can also paint the source tile, edit layers and animate the result.</figcaption></figure>
+<p>I started with a <a href="/projects/tilekin/">Unity editor extension</a>. I wanted artists to be able to make the same terrain without opening a game engine, so I built a separate app with Tauri. React and TypeScript handle the controls. The Rust backend validates the project, coordinates rendering and writes each engine’s files.</p>
+</section>
+<section id="algorithms">
+<h2>How the coast takes shape</h2>
+<p>Each square starts with three possibilities. It can be water, shore or land. I used Wave Function Collapse to narrow those choices. If a square is locked to water, its immediate neighbors can be water or shore. Land needs a strip of sand in between.</p>
+<p>When a choice leads to a dead end, the solver rolls back the cells it changed and tries another option. Once the layout is set, each tile checks its eight neighbors. I use those eight bits to look up the right edge or corner from 256 possible arrangements.</p>
+<p>For larger landscapes, I used A* to route roads between settlements. The search favors existing roads and can build bridges. A second search checks that a player can reach the destination without walking through open water. I tested 200 terrain layouts and 200 connected worlds.</p>
+<p><a href="https://github.com/Jaryn2/Tilekin-Desktop/blob/v0.6.0/ui/tools/generate.ts">Read the two algorithms</a> · <a href="https://github.com/Jaryn2/Tilekin-Desktop/blob/v0.6.0/tests/algorithms.mjs">See the tests</a></p>
+</section>
+<section id="performance">
+<h2>When the CPU was faster</h2>
+<p>I added a GPU shader for the final color pass, then measured the cost of sending pixels to the GPU and reading them back. On an Apple M5, a sheet of 64 tiles at 16 pixels each across four frames took <strong>0.237 ms on the CPU</strong> and <strong>1.707 ms on the GPU</strong>.</p>
+<p>The CPU finished first at all three sizes I measured, so I kept it as the default. Each result is the median of five timed passes after a warm-up. The test compares the output bytes before timing. These measurements cover color processing alone.</p>
+<p><a href="https://github.com/Jaryn2/Tilekin-Desktop/blob/v0.6.0/docs/engineering/bench.json">Raw measurements</a> · <a href="https://github.com/Jaryn2/Tilekin-Desktop/blob/v0.6.0/docs/engineering/README.md">Architecture and benchmark method</a></p>
+<figure><a href="/drift/media/desktop-graph.png"><img loading="lazy" src="/drift/media/desktop-graph.png" width="1330" height="850" alt="Noise and cell patterns feed a blend, color ramp and edge in the material graph."></a><figcaption>The material graph previews every step. Changing a color ramp lets me inspect the finished tile before applying it to the project.</figcaption></figure>
+</section>
+<section id="release">
+<h2>Checking the release</h2>
+<p>To catch even a one-pixel shift in a corner, I compared 1,066 sprite sheets against Unity references. All matched pixel for pixel. I also built file checks for all 10 engine exports and the Universal format. Native engine testing varied by target.</p>
+<p>I used GitHub Actions to install, launch, test and remove the Windows and Linux packages on clean runners. On an Apple Silicon Mac, I mounted the downloaded disk image and tested a fresh copy of the app.</p>
+<p><a href="https://github.com/Jaryn2/Tilekin-Desktop/blob/main/VERIFICATION.md">Read the verification report</a> · <a href="https://github.com/Jaryn2/Tilekin-Desktop/releases/tag/v0.6.0">Get version 0.6.0</a></p>
+</section>
+</div>
+<a class="primary" href="/#projects">← All projects</a>
+</main><footer class="end" id="contact"><div class="wrap">
+<h2>Get in touch<span>.</span></h2>
+<a class="email" href="mailto:jaryn04@gmail.com">jaryn04@gmail.com <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<div class="bottom">
+<div><a href="https://github.com/Jaryn2">GitHub</a>
+<a href="https://www.linkedin.com/in/jaryn-weinel-1b5405306/">LinkedIn</a>
+</div>
+<a href="/">Home</a>
+</div></div></footer>
+
+</body></html>

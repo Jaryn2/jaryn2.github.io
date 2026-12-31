@@ -2,7 +2,7 @@
 
 [Portfolio](https://jarynweinel.com/) · [Résumé](assets/Jaryn-Weinel-Resume.pdf)
 
-This repository serves the static release of a custom WordPress portfolio. It includes the interactive highway, eight case studies and four independent demo builds. See [the Drift case study](https://jarynweinel.com/projects/drift/) and the [WordPress theme, plugin and exporter](https://github.com/Jaryn2/jaryn2.github.io/tree/wordpress-source). WordPress is used for editing and stays off the public server.
+This repository serves the static release of a custom WordPress portfolio. It includes the interactive highway, nine case studies and five independent demo builds. See [the Drift case study](https://jarynweinel.com/projects/drift/) and the [WordPress theme, plugin and exporter](https://github.com/Jaryn2/jaryn2.github.io/tree/wordpress-source). WordPress is used for editing and stays off the public server.
 
 [Performance measurements and verification](PERFORMANCE.md)
 
@@ -18,7 +18,7 @@ Direct edits to the exported HTML and files under `drift/` can be overwritten by
 
 ## Resume information
 
-Education, employment dates and duties, track and cross country participation, and contact information were supplied by Jaryn on September 16, 2026. The project bullets use the verified FiberScout implementation and test results. The skills list describes tools used in the project rather than claiming an unsupported level of proficiency. Update the website and PDF together when details change.
+Education, employment dates and duties, track and cross country participation, and contact information were supplied by Jaryn on September 16, 2026. The project bullets include the [Tilekin Desktop release checks](https://github.com/Jaryn2/Tilekin-Desktop/blob/main/VERIFICATION.md) and verified FiberScout results. The skills list describes tools used in the project rather than claiming an unsupported level of proficiency. Update the website and PDF together when details change.
 
 ## GitHub Pages
 
