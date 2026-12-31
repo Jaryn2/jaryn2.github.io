@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PageSprout · B+ tree lab</title>
+    <link rel="stylesheet" href="./lab.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22%23347698%22%20stroke-width%3D%222%22%20aria-hidden%3D%22true%22%20viewBox%3D%220%200%2024%2024%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cpath%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20d%3D%22M12%2021V11M12%2015Q2%2015%203%206Q12%206%2012%2015M12%2011Q12%202%2021%203Q21%2011%2012%2011M6%2021H18%22%0A%20%20%20%20%20%20%20%20%20%20%20%20/%3E%3C/svg%0A%20%20%20%20%20%20%20%20%20%20%3E">
+</head>
+  <body>
+    <header>
+      <div>
+        <strong
+          ><svg aria-hidden="true" viewBox="0 0 24 24">
+            <path
+              d="M12 21V11M12 15Q2 15 3 6Q12 6 12 15M12 11Q12 2 21 3Q21 11 12 11M6 21H18"
+            /></svg
+          >PageSprout</strong
+        ><a href="https://github.com/Jaryn2/PageSprout">View code ↗</a>
+      </div>
+    </header>
+    <main>
+      <small>Database lab / Rust + WebAssembly</small>
+      <h1>Split a database page</h1>
+      <p>
+        Start with a full leaf. Insert one more item to split it, then roll back
+        the transaction and watch the tree return to its original shape.
+      </p>
+      <div class="grid">
+        <section class="stage">
+          <div class="row between">
+            <small>Live B+ tree</small><span id="phase">Loading…</span>
+          </div>
+          <h2 id="overview" style="margin-top: 20px">Opening the database…</h2>
+          <div id="cells" aria-hidden="true"></div>
+          <div id="map"></div>
+          <p id="guide"></p>
+          <div class="row">
+            <button disabled id="next" class="primary">Insert item 25</button
+            ><button id="reset" disabled>Reset example</button>
+          </div>
+        </section>
+        <aside>
+          <h2>Query console</h2>
+          <p>Run one command at a time.</p>
+          <form>
+            <label
+              >Command<input
+                id="command"
+                maxlength="256"
+                value="SCAN 20 25"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                required /></label
+            ><button class="primary" id="run" disabled>Run command</button>
+          </form>
+          <div class="row" id="quick">
+            <button disabled>GET 12</button><button disabled>STATS</button
+            ><button disabled>SCAN 1 5</button>
+          </div>
+          <p id="message" role="status"></p>
+          <div
+            id="response"
+            tabindex="0"
+            role="region"
+            aria-label="Query results"
+          ></div>
+          <details>
+            <summary>Command reference</summary>
+            <p>
+              Use uppercase commands and unsigned integer keys. Values can
+              contain spaces.
+            </p>
+            <code
+              >PUT 7 green tea<br />GET 7<br />SCAN 1 12<br />DELETE 7<br />EXPLAIN
+              SCAN 1 12<br />BEGIN<br />COMMIT<br />ROLLBACK</code
+            >
+            <p>
+              BEGIN stages edits. COMMIT keeps them for this session. ROLLBACK
+              discards them. Reset or reload to restore the example.
+            </p>
+          </details>
+        </aside>
+      </div>
+      <footer>
+        Browser data stays in memory. The native CLI adds file storage and
+        recovery. ·
+        <a href="https://jarynweinel.com/projects/pagesprout/">Project notes</a>
+      </footer>
+    </main>
+    <script type="module" src="./app.mjs"></script>
+  </body>
+</html>

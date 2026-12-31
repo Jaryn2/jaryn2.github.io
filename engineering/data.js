@@ -62,6 +62,37 @@ const projects = [
     },
   },
   {
+    slug: "pagesprout",
+    name: "PageSprout",
+    summary:
+      "Insert one record into a full database page, watch the index split and roll the change back. The browser runs the same Rust tree as the command-line database.",
+    stack: "Rust, B+ trees, WebAssembly",
+    repo: "https://github.com/Jaryn2/PageSprout",
+    demo: true,
+    cat: "Systems",
+    stat: "5,000 insertions",
+    steps: ["Stage", "Log", "Replay"],
+    detail: [
+      "A transaction keeps edited pages in memory. Other pages come from a 16-page cache or the database file.",
+      "On commit, the native CLI writes complete page images to a temporary log, syncs it and renames it before touching the database.",
+      "On restart, the CLI reapplies a published log. Writing the same page image twice leaves the same contents.",
+    ],
+    problem:
+      "An interrupted commit can leave the index pointing at half-written data. PageSprout records the replacement pages before it updates the database file.",
+    bench: {
+      task: "3,000 inserts and 3,000 reads",
+      values: [
+        ["Rust CLI", "117.57 ms"],
+        ["SQLite", "21.52 ms"],
+      ],
+      explanation:
+        "I inserted 5,000 keys out of order, reopened the file, deleted a subset and compared range scans with an ordered map. A separate test stopped after writing the recovery log, reopened the store and checked the result after a rollback.",
+      method:
+        "A second check inserted 3,000 records and read every key back. Across seven local runs the Rust CLI took a median 117.57 ms and Python’s in-process SQLite took 21.52 ms. The CLI time includes process startup, command parsing and JSON output. This compares two client workflows, not isolated engine speed.",
+      notes: "https://github.com/Jaryn2/PageSprout/blob/main/bench.py",
+    },
+  },
+  {
     summary:
       "A map combines public Census and FCC data to compare broadband rollout costs.",
     slug: "fiberscout",
@@ -93,6 +124,34 @@ const projects = [
     },
   },
   {
+    slug: "queueharbor",
+    name: "QueueHarbor",
+    summary:
+      "Follow a job from submission to completion. Change its priority, advance the clock and watch a failed attempt return to the queue.",
+    stack: "Python, SQLite, HTTP, Docker",
+    repo: "https://github.com/Jaryn2/QueueHarbor",
+    demo: true,
+    cat: "Backend",
+    stat: "200 results verified",
+    steps: ["Submit", "Lease", "Retry"],
+    detail: [
+      "A request ID makes repeated submissions safe. A different payload with the same ID is rejected.",
+      "An idle worker claims the highest-priority ready job. SQLite serializes claims and the worker receives a six-second renewable lease.",
+      "After a lease expires, the next claim gets a new token. A late completion with the previous token is rejected.",
+    ],
+    problem:
+      "A worker can disappear while holding a task. Another worker needs to pick it up without letting the first worker overwrite a newer result.",
+    bench: {
+      task: "Local HTTP run",
+      values: [],
+      explanation:
+        "The tests move a clock past a lease deadline, let a second worker claim the job and reject the original result. A separate case checks renewal. A third failure moves the job to a failed state.",
+      method:
+        "The local HTTP exercise started three Python workers, submitted 200 jobs and checked all 200 stored results. The run took 0.66 seconds with artificial delays off. The coordinator is a single point of failure. Tasks can run more than once, so operations with external effects still need their own duplicate protection.",
+      notes: "https://github.com/Jaryn2/QueueHarbor/blob/main/load.py",
+    },
+  },
+  {
     summary:
       "A document search tool shows exact quotes and their line numbers for review.",
     slug: "source-notes",
@@ -121,6 +180,37 @@ const projects = [
         "Median of 12 local runs per version, alternating the order of the tests. This includes reading back the stored passages and vectors.",
       notes:
         "https://github.com/Jaryn2/source-notes/blob/codex/initial-release/PERFORMANCE.md",
+    },
+  },
+  {
+    slug: "kernel-sketch",
+    name: "Kernel Sketch",
+    summary:
+      "Step through CPU scheduling, paging, memory allocation, deadlocks and file placement. Compare policies using exactly the same inputs.",
+    stack: "JavaScript, Operating systems, Simulation",
+    repo: "https://github.com/Jaryn2/Kernel-Sketch",
+    demo: true,
+    cat: "Systems",
+    stat: "5 operating systems labs",
+    steps: ["Choose", "Trace", "Compare"],
+    detail: [
+      "Choose one of five experiments. Each has a working example and editable input.",
+      "The model records the state after each decision. Scrub through the sequence or go back one step without replaying a timer.",
+      "Compare the same workload across policies. Switching labs preserves your sequence, policy and position.",
+    ],
+    problem:
+      "An average wait time hides which thread had to wait. A step-by-step trace makes the tradeoff visible alongside the final score.",
+    bench: {
+      task: "Mean wait on the sample workload",
+      values: [
+        ["FCFS", "7.25 ticks"],
+        ["Shortest", "2.75 ticks"],
+      ],
+      explanation:
+        "In the deadlock lab, enter 2 1 0. Thread 1 waits for thread 2, thread 2 waits for thread 1 and thread 3 is free. An earlier version cleared the warning when it reached the third thread. A regression test now checks that the first two threads remain blocked.",
+      method:
+        "Mean waiting time divides total time spent waiting by four threads. For the default inputs, first come first served gives 7.25 ticks and shortest job first gives 2.75. All threads arrive at tick zero. These are model results with no context-switch cost or I/O delay.",
+      notes: "https://github.com/Jaryn2/Kernel-Sketch/blob/main/test.mjs",
     },
   },
   {

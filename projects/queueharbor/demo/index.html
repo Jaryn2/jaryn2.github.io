@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>QueueHarbor · Task monitor</title>
+    <link rel="stylesheet" href="./lab.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22%23347698%22%20stroke-width%3D%222%22%20aria-hidden%3D%22true%22%20viewBox%3D%220%200%2024%2024%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cpath%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20d%3D%22M12%203V21M4%2010H20M3%2015Q3%2021%2012%2021Q21%2021%2021%2015M3%2015L6%2017M21%2015L18%2017M9%205A3%203%200%201%200%2015%205A3%203%200%201%200%209%205%22%0A%20%20%20%20%20%20%20%20%20%20%20%20/%3E%3C/svg%0A%20%20%20%20%20%20%20%20%20%20%3E">
+</head>
+  <body data-simulation>
+    <header>
+      <div>
+        <strong
+          ><svg aria-hidden="true" viewBox="0 0 24 24">
+            <path
+              d="M12 3V21M4 10H20M3 15Q3 21 12 21Q21 21 21 15M3 15L6 17M21 15L18 17M9 5A3 3 0 1 0 15 5A3 3 0 1 0 9 5"
+            /></svg
+          >QueueHarbor</strong
+        ><a href="https://github.com/Jaryn2/QueueHarbor">View code ↗</a>
+      </div>
+    </header>
+    <main>
+      <div class="row between">
+        <small id="mode">Task monitor</small
+        ><span id="live" role="status">Connecting…</span>
+      </div>
+      <h1>Worker queue</h1>
+      <p id="intro">
+        Workers claim the highest priority job available. Try a sum with one
+        retry to see a second attempt.
+      </p>
+      <section class="stage" id="summary" aria-label="Job totals"></section>
+      <div class="grid">
+        <aside>
+          <h2>Queue a task</h2>
+          <form>
+            <label
+              >Operation<select name="kind">
+                <option value="sum">Sum 1 to N</option>
+                <option value="square">Square N</option>
+                <option value="retry" selected>Sum with one retry</option>
+              </select></label
+            >
+            <label
+              >N<input
+                name="value"
+                required
+                type="number"
+                min="1"
+                max="100000"
+                value="42"
+            /></label>
+            <label
+              >Priority · 9 goes first<input
+                name="priority"
+                type="number"
+                min="0"
+                max="9"
+                required
+                value="3"
+            /></label>
+            <button class="primary" id="submit">Submit job</button>
+          </form>
+          <p id="notice" role="status"></p>
+        </aside>
+        <section>
+          <div class="row between">
+            <h2>Latest jobs</h2>
+            <div class="row" id="controls"></div>
+          </div>
+          <p id="workers"></p>
+          <div
+            class="scroll"
+            tabindex="0"
+            role="region"
+            aria-label="Latest 50 jobs"
+          >
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Task</th>
+                  <th>State</th>
+                  <th>Result</th>
+                  <th>Priority</th>
+                  <th>Worker</th>
+                  <th>Attempt</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p id="empty" hidden>No jobs yet. Submit a job to get started.</p>
+          <details>
+            <summary>How retries work</summary>
+            <p>
+              A worker leases a job for six seconds and renews the lease during
+              longer tasks. If it disappears, another worker can take over. The
+              coordinator rejects stale results.
+            </p>
+            <p>
+              The retry example fails once on purpose. A failed attempt waits
+              one second before the second try, then two seconds before the
+              third. Three unsuccessful attempts mark the job failed.
+            </p>
+          </details>
+        </section>
+      </div>
+      <footer>
+        The Python service uses SQLite and independent worker processes. ·
+        <a href="https://jarynweinel.com/projects/queueharbor/"
+          >Project notes</a
+        >
+      </footer>
+    </main>
+    <script type="module" src="./ui.js"></script>
+  </body>
+</html>

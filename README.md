@@ -2,7 +2,7 @@
 
 [Portfolio](https://jarynweinel.com/) · [Résumé](assets/Jaryn-Weinel-Resume.pdf)
 
-This repository serves the static release of a custom WordPress portfolio. It includes the interactive highway, nine case studies and five independent demo builds. See [the Drift case study](https://jarynweinel.com/projects/drift/) and the [WordPress theme, plugin and exporter](https://github.com/Jaryn2/jaryn2.github.io/tree/wordpress-source). WordPress is used for editing and stays off the public server.
+This repository serves the static release of a custom WordPress portfolio. It includes the interactive highway, twelve case studies and nine projects with browser demos. See [the Drift case study](https://jarynweinel.com/projects/drift/) and the [WordPress theme, plugin and exporter](https://github.com/Jaryn2/jaryn2.github.io/tree/wordpress-source). WordPress is used for editing and stays off the public server.
 
 [Performance measurements and verification](PERFORMANCE.md)
 
@@ -41,3 +41,10 @@ Stockroom, Import Desk, and Source Notes each have a project page with real loca
 FiberScout, Stockroom, Import Desk, and Source Notes have interactive demos in each project's `demo/` folder. They open without an account. FiberScout reads a public data snapshot and saves scenario assumptions and notes in the visitor’s browser. The other demos use sample data and provide a reset button. None of these public builds connects to a private database. Their full backends still run locally. The regular portfolio pages work without JavaScript; the interactive demos need JavaScript.
 
 Build FiberScout from its source repository with `python scripts/build_portfolio_demo.py <new-build-folder>`, then copy the output under `projects/fiberscout/demo/`. Build Stockroom from the standalone repository’s `web/` directory with `VITE_PORTFOLIO_DEMO=true` and `npm run build -- --base=./`, then copy its build under `projects/stockroom/demo/`. The combined project’s `projects/scripts/build_public_demos.py` still builds Import Desk and Source Notes.
+
+
+## Systems demos
+
+[PageSprout](https://jarynweinel.com/projects/pagesprout/) uses Rust compiled to WebAssembly with in-memory storage. [QueueHarbor](https://jarynweinel.com/projects/queueharbor/) shows a deterministic queue simulation. Its Python service runs locally. [Kernel Sketch](https://jarynweinel.com/projects/kernel-sketch/) runs five JavaScript experiments.
+
+To refresh these demos, run the corresponding repository tests and web builds first. Copy the contents of PageSprout/demo and QueueHarbor/demo into the matching lowercase project demo folders. For Kernel Sketch, copy index.html, lab.css, model.mjs and app.mjs. Keep the source checkout’s demos and the Pages checkout’s projects in sync. The WebAssembly file is required. Verify the three demos in an HTTP server after export.

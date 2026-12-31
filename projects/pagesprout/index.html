@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#180931">
+<link rel="icon" type="image/svg+xml" href="/drift/assets/images/car.svg"><title>PageSprout · Jaryn Weinel</title>
+
+<meta name="description" content="Insert one record into a full database page, watch the index split and roll the change back. The browser runs the same Rust tree as the command-line database.">
+<meta property="og:title" content="PageSprout · Jaryn Weinel">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jarynweinel.com/projects/pagesprout/">
+<meta property="og:description" content="Insert one record into a full database page, watch the index split and roll the change back. The browser runs the same Rust tree as the command-line database.">
+<meta property="og:image" content="https://jarynweinel.com/drift/assets/images/pagesprout.png">
+<script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"CreativeWork","name":"PageSprout \u00b7 Jaryn Weinel","url":"https:\/\/jarynweinel.com\/projects\/pagesprout\/","author":{"@type":"Person","name":"Jaryn Weinel","url":"https:\/\/jarynweinel.com\/","sameAs":["https:\/\/github.com\/Jaryn2","https:\/\/www.linkedin.com\/in\/jaryn-weinel-1b5405306\/"]},"description":"Insert one record into a full database page, watch the index split and roll the change back. The browser runs the same Rust tree as the command-line database."}</script>
+
+<link rel='stylesheet' id='drift-css' href='/drift/style.css?ver=04e09049a12a' media='all' />
+
+<link rel="canonical" href="https://jarynweinel.com/projects/pagesprout/" />
+
+</head>
+<body class="wp-singular drift_project-template-default single single-drift_project wp-embed-responsive wp-theme-drift"><a class="skip" href="#main">Skip to content</a>
+<header class="wrap inner-head"><a class="word" href="/">Jaryn Weinel</a>
+<a href="/#projects">All projects</a></header>
+<main class="wrap case" id="main">
+<header class="intro">
+<h1>PageSprout<span>.</span></h1>
+<p>Insert one record into a full database page, watch the index split and roll the change back. The browser runs the same Rust tree as the command-line database.</p>
+<ul class="tags"><li>Rust</li><li>B+ trees</li><li>WebAssembly</li></ul><div class="actions"><a class="out" href="/projects/pagesprout/demo/" target="_blank" rel="noopener">Try demo <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="out" href="https://github.com/Jaryn2/PageSprout" target="_blank" rel="noopener">Source code <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></header>
+<div class="study"><section id="example"><h2>Why item 25 changes the tree</h2><p>A leaf holds 24 records. The next insert splits it into two leaves with 12 and 13 records. A new root uses key 13 to route lookups. Run <code>SCAN 20 25</code>, roll back, then run the scan again. Key 25 disappears and the original leaf returns.</p>
+<figure><a href="/projects/pagesprout/demo/"><img loading="lazy" src="/drift/media/pagesprout-demo.png" alt="Open the PageSprout demo" /></a><figcaption>The browser runs the Rust index in memory through WebAssembly. File locking, recovery and durable commits are available in the native CLI.</figcaption></figure></section>
+<section id="design"><h2>How it works</h2><ol><li><strong>Stage.</strong> A transaction keeps edited pages in memory. Other pages come from a 16-page cache or the database file.</li><li><strong>Log.</strong> On commit, the native CLI writes complete page images to a temporary log, syncs it and renames it before touching the database.</li><li><strong>Replay.</strong> On restart, the CLI reapplies a published log. Writing the same page image twice leaves the same contents.</li></ol></section>
+<section id="checking"><h2>Testing the split and the restart</h2><p>I inserted 5,000 keys out of order, reopened the file, deleted a subset and compared range scans with an ordered map. A separate test stopped after writing the recovery log, reopened the store and checked the result after a rollback.</p><p>A second check inserted 3,000 records and read every key back. Across seven local runs the Rust CLI took a median 117.57 ms and Python’s in-process SQLite took 21.52 ms. The CLI time includes process startup, command parsing and JSON output. This compares two client workflows, not isolated engine speed.</p>
+<p><a href="https://github.com/Jaryn2/PageSprout/blob/main/bench.py">Read the test code</a> · <a href="https://github.com/Jaryn2/PageSprout/actions/runs/53046929755">View the GitHub Actions run</a></p>
+<p>I built this personal project with coding assistance.</p></section></div>
+<a class="primary" href="/#projects">← All projects</a>
+</main><footer class="end" id="contact"><div class="wrap">
+<h2>Get in touch<span>.</span></h2>
+<a class="email" href="mailto:jaryn04@gmail.com">jaryn04@gmail.com <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<div class="bottom">
+<div><a href="https://github.com/Jaryn2">GitHub</a>
+<a href="https://www.linkedin.com/in/jaryn-weinel-1b5405306/">LinkedIn</a>
+</div>
+<a href="/">Home</a>
+</div></div></footer>
+
+</body></html>

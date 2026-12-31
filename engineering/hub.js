@@ -41,16 +41,20 @@ function render(update = false) {
       render(true);
       const chosen = $("#list [aria-pressed=true]");
       chosen.focus({ preventScroll: true });
-      if (innerWidth < 800)
+      if (innerWidth <= 800)
         chosen.scrollIntoView({ block: "nearest", inline: "center" });
     };
+  const values = b.values ?? [
+    [desktop ? "CPU" : "Before", b.before],
+    [desktop ? "GPU" : "After", b.after],
+  ];
   const bar = (label, n) =>
-    `<div class="meter">${label}<div><i style="width:${(100 * parseFloat(n)) / Math.max(parseFloat(b.before), parseFloat(b.after))}%"></i></div><b>${n}</b></div>`;
+    `<div class="meter">${label}<div><i style="width:${(100 * parseFloat(n)) / Math.max(...values.map(([, v]) => parseFloat(v)))}%"></i></div><b>${n}</b></div>`;
   $("#study").innerHTML =
     `<small>${p.cat} / ${p.stack}</small><h2 aria-live="polite">${p.name}</h2><p class="summary">${p.summary}</p><p>${p.problem}</p>
  <nav>${p.demo ? `<a class="go" href="${link(p)}demo/">Try demo →</a>` : ""}<a href="${link(p)}">Case study</a>${p.repo ? `<a href="${p.repo}">Code ↗</a>` : ""}${p.slug === "fiberscout" ? '<a href="/projects/fiberscout/demo/route/">Plan a survey</a>' : ""}</nav>
  <h3>How it works</h3><nav class="flow" aria-label="Explore architecture">${p.steps.map((s, i) => `<button>${i + 1} · ${s}</button>`).join('<span aria-hidden="true">→</span>')}</nav><p id="explain" aria-live="polite"></p>
- <h3>${b.task}</h3>${bar(desktop ? "CPU" : "Before", b.before)}${bar(desktop ? "GPU" : "After", b.after)}
+ <h3>${b.task}</h3>${values.length ? values.map(([label, n]) => bar(label, n)).join("") : "<p>200 jobs · 3 workers · 200 verified results</p>"}
  <details><summary>How I tested it</summary><p>${b.explanation}</p><p>${b.method} <a href="${b.notes}">Test notes ↗</a></p></details>
  ${movie ? `<h3>12-second walkthrough</h3><video controls preload="none" playsinline poster="${p.slug}.jpg" aria-label="${p.name} browser demo"><source src="${p.slug}.mp4" type="video/mp4"><track default kind="captions" srclang="en" label="English" src="${p.slug}.vtt"></video>` : ""}`;
   const steps = Array.from(document.querySelectorAll(".flow button"));

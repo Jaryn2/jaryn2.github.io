@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#180931">
+<link rel="icon" type="image/svg+xml" href="/drift/assets/images/car.svg"><title>QueueHarbor · Jaryn Weinel</title>
+
+<meta name="description" content="Follow a job from submission to completion. Change its priority, advance the clock and watch a failed attempt return to the queue.">
+<meta property="og:title" content="QueueHarbor · Jaryn Weinel">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jarynweinel.com/projects/queueharbor/">
+<meta property="og:description" content="Follow a job from submission to completion. Change its priority, advance the clock and watch a failed attempt return to the queue.">
+<meta property="og:image" content="https://jarynweinel.com/drift/assets/images/queueharbor.png">
+<script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"CreativeWork","name":"QueueHarbor \u00b7 Jaryn Weinel","url":"https:\/\/jarynweinel.com\/projects\/queueharbor\/","author":{"@type":"Person","name":"Jaryn Weinel","url":"https:\/\/jarynweinel.com\/","sameAs":["https:\/\/github.com\/Jaryn2","https:\/\/www.linkedin.com\/in\/jaryn-weinel-1b5405306\/"]},"description":"Follow a job from submission to completion. Change its priority, advance the clock and watch a failed attempt return to the queue."}</script>
+
+<link rel='stylesheet' id='drift-css' href='/drift/style.css?ver=04e09049a12a' media='all' />
+
+<link rel="canonical" href="https://jarynweinel.com/projects/queueharbor/" />
+
+</head>
+<body class="wp-singular drift_project-template-default single single-drift_project wp-embed-responsive wp-theme-drift"><a class="skip" href="#main">Skip to content</a>
+<header class="wrap inner-head"><a class="word" href="/">Jaryn Weinel</a>
+<a href="/#projects">All projects</a></header>
+<main class="wrap case" id="main">
+<header class="intro">
+<h1>QueueHarbor<span>.</span></h1>
+<p>Follow a job from submission to completion. Change its priority, advance the clock and watch a failed attempt return to the queue.</p>
+<ul class="tags"><li>Python</li><li>SQLite</li><li>HTTP</li><li>Docker</li></ul><div class="actions"><a class="out" href="/projects/queueharbor/demo/" target="_blank" rel="noopener">Try demo <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="out" href="https://github.com/Jaryn2/QueueHarbor" target="_blank" rel="noopener">Source code <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></header>
+<div class="study"><section id="example"><h2>A second chance for job 6</h2><p>Submit the default sum and advance the simulation one second at a time. The first attempt deliberately fails. On the next attempt the result is 903, the sum of 1 through 42. A higher-priority job can move ahead of queued work, but it cannot interrupt a running job.</p>
+<figure><a href="/projects/queueharbor/demo/"><img loading="lazy" src="/drift/media/queueharbor-demo.png" alt="Open the QueueHarbor demo" /></a><figcaption>This demo uses an in-browser clock and two simulated workers. The repository includes the Python coordinator, SQLite storage and a live dashboard for independent worker processes.</figcaption></figure></section>
+<section id="design"><h2>How it works</h2><ol><li><strong>Submit.</strong> A request ID makes repeated submissions safe. A different payload with the same ID is rejected.</li><li><strong>Lease.</strong> An idle worker claims the highest-priority ready job. SQLite serializes claims and the worker receives a six-second renewable lease.</li><li><strong>Retry.</strong> After a lease expires, the next claim gets a new token. A late completion with the previous token is rejected.</li></ol></section>
+<section id="checking"><h2>What happens when a worker goes away?</h2><p>The tests move a clock past a lease deadline, let a second worker claim the job and reject the original result. A separate case checks renewal. A third failure moves the job to a failed state.</p><p>The local HTTP exercise started three Python workers, submitted 200 jobs and checked all 200 stored results. The run took 0.66 seconds with artificial delays off. The coordinator is a single point of failure. Tasks can run more than once, so operations with external effects still need their own duplicate protection.</p>
+<p><a href="https://github.com/Jaryn2/QueueHarbor/blob/main/load.py">Read the test code</a> · <a href="https://github.com/Jaryn2/QueueHarbor/actions/runs/53046946832">View the GitHub Actions run</a></p>
+<p>I built this personal project with coding assistance.</p></section></div>
+<a class="primary" href="/#projects">← All projects</a>
+</main><footer class="end" id="contact"><div class="wrap">
+<h2>Get in touch<span>.</span></h2>
+<a class="email" href="mailto:jaryn04@gmail.com">jaryn04@gmail.com <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<div class="bottom">
+<div><a href="https://github.com/Jaryn2">GitHub</a>
+<a href="https://www.linkedin.com/in/jaryn-weinel-1b5405306/">LinkedIn</a>
+</div>
+<a href="/">Home</a>
+</div></div></footer>
+
+</body></html>
