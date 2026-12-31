@@ -25,7 +25,8 @@ function drift_defaults(){
         'history'=>'I studied at Purdue from 2023 to 2025 and competed in track and cross country at both Purdue and USI.',
         'web'=>'WordPress, HTML, CSS, JavaScript, TypeScript, React, Next.js',
         'backend'=>'PHP, Java, Python, C#, Spring Boot, FastAPI, ASP.NET Core, REST APIs, MCP',
-        'tools'=>'SQL, PostgreSQL, PostGIS, Git, GitHub Actions, Docker, Unity'
+        'tools'=>'SQL, PostgreSQL, PostGIS, Git, GitHub Actions, Docker, Unity',
+        'desktop'=>'Rust, Tauri, WebAssembly, wgpu'
     ];
 }
 function drift_profile($key){
@@ -60,6 +61,7 @@ add_action('wp_head',function(){
     $url=$home?home_url('/'):get_permalink();
     $description=wp_trim_words(wp_strip_all_tags($home?drift_profile('bio'):get_the_excerpt()),32,'…');
     $pic=has_post_thumbnail()&&!$home?get_the_post_thumbnail_url(null,'large'):drift_asset('images/cover.png');
+    if(!$home && !has_post_thumbnail() && get_post_field('post_name',get_the_ID())==='tilekin-desktop')$pic=drift_asset('images/tilekin-desktop.png');
     if($home&&!is_singular())echo '<link rel="canonical" href="'.esc_url($url).'">'.PHP_EOL;
     echo '<meta name="description" content="'.esc_attr($description).'">'.PHP_EOL;
     foreach(['title'=>wp_get_document_title(),'type'=>'website','url'=>$url,'description'=>$description,'image'=>$pic] as $key=>$value)
@@ -97,6 +99,6 @@ function drift_project_art(){
         echo '<img loading="lazy" width="640" height="360" src="'.esc_url(drift_asset('images/usi-pathfinder.svg')).'" alt="">';
         return;
     }
-    $name=in_array($slug,['drift','fiberscout','import-desk','localdictation','stockroom','source-notes','tilekin'],true)?$slug:'cover';
+    $name=in_array($slug,['drift','fiberscout','import-desk','localdictation','stockroom','source-notes','tilekin','tilekin-desktop'],true)?$slug:'cover';
     echo '<img loading="lazy" width="640" height="360" src="'.esc_url(drift_asset('images/'.$name.'.png')).'" alt="">';
 }

@@ -31,7 +31,9 @@ while($projects->have_posts()): $projects->the_post(); ?>
 <p><?php echo esc_html(get_the_excerpt()); ?></p>
 <?php drift_tags(get_post_meta(get_the_ID(),'_drift_stack',true)); ?>
 <div class="actions"><a class="primary" href="<?php the_permalink(); ?>">View project <span aria-hidden="true">→</span></a><?php if(get_post_field('post_name',get_the_ID())==='tilekin'): ?><a class="out" href="<?php echo esc_url(get_permalink().'#integrations'); ?>">MCP &amp; API <span aria-hidden="true">→</span></a><?php endif; drift_links(); ?></div>
-<?php if($result=drift_benchmark()): ?>
+<?php if(get_post_field('post_name',get_the_ID())==='tilekin-desktop'): ?>
+<a class="result-link" href="<?php echo esc_url(get_permalink().'#release'); ?>"><span>Pixel comparison</span><strong>1,066 sheets matched</strong></a>
+<?php elseif($result=drift_benchmark()): ?>
 <a class="result-link" href="<?php echo esc_url(get_permalink().'#performance'); ?>"><span><?php echo esc_html($result['task']); ?></span><strong><?php echo esc_html($result['before'].' → '.$result['after']); ?></strong></a>
 <?php endif; ?>
 </div></article>
@@ -46,7 +48,7 @@ if(!$projects->post_count): ?>
 </section>
 <section id="skills" class="block split">
 <h2>Skills<span>.</span></h2>
-<div><?php foreach(['web'=>'Web development','backend'=>'Backend','tools'=>'Data & tools'] as $key=>$title): ?>
+<div><?php foreach(['web'=>'Web development','backend'=>'Backend','desktop'=>'Desktop development','tools'=>'Data & tools'] as $key=>$title): ?>
 <h3><?php echo esc_html($title); ?></h3><?php drift_tags(drift_profile($key)); endforeach; ?></div>
 </section>
 </main>

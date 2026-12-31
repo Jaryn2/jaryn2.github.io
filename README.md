@@ -1,6 +1,6 @@
 # Drift
 
-A portfolio edited in WordPress and published as static HTML on GitHub Pages. The home page pairs a pointer-controlled pixel highway with eight case studies.
+A portfolio edited in WordPress and published as static HTML on GitHub Pages. The home page pairs a pointer-controlled pixel highway with nine case studies.
 
 [Portfolio](https://jarynweinel.com/) · [How I built Drift](https://jarynweinel.com/projects/drift/) · [Installation](START-HERE.md) · [Theme](theme/drift) · [Plugin](plugin/drift-projects) · [Exporter](scripts/export.py)
 
@@ -39,7 +39,7 @@ The default export sets the GitHub Pages custom domain to `jarynweinel.com` in t
 
 The exporter targets these templates with the bundled media and default navigation. Use public URLs for extra media or add the files to the theme. Local Media Library references stop the export. Back up the WordPress database and uploads to preserve dashboard edits.
 
-In a clean checkout of [the Pages repository](https://github.com/Jaryn2/jaryn2.github.io) on its publishing branch, extract the archive over the existing files. This preserves the four independent demo folders. Inspect the diff and preview the result before committing. Review removed or renamed project URLs separately since the archive only adds or replaces files.
+In a clean checkout of [the Pages repository](https://github.com/Jaryn2/jaryn2.github.io) on its publishing branch, extract the archive over the existing files. This preserves the five independent demo folders. Inspect the diff and preview the result before committing. Review removed or renamed project URLs separately since the archive only adds or replaces files.
 
 ```sh
 unzip -o ../drift-wordpress/build/Drift-GitHub-Pages.zip
@@ -55,4 +55,4 @@ Developed with AI coding assistance. Theme and plugin code are GPL-2.0-or-later.
 
 ## Updating the project results
 
-The theme reads benchmarks.json by project slug. Update the measurement, task, scope and method together. Import the USI Pathfinder entry from Projects → Import portfolio on an existing installation. The importer skips existing slugs, so preserve edits to those posts when updating historical test notes. Export the site again and keep the four demo directories.
+The theme reads benchmarks.json by project slug. Update the measurement, task, scope and method together. Import the USI Pathfinder entry from Projects → Import portfolio on an existing installation. The importer skips existing slugs, so preserve edits to those posts when updating historical test notes. Export the site again and keep the five demo directories.
