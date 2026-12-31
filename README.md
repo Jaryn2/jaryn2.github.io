@@ -1,6 +1,6 @@
 # Drift
 
-A portfolio edited in WordPress and published as static HTML on GitHub Pages. The home page pairs a pointer-controlled pixel highway with nine case studies.
+A portfolio edited in WordPress and published as static HTML on GitHub Pages. The home page pairs a pointer-controlled pixel highway with twelve case studies.
 
 [Portfolio](https://jarynweinel.com/) · [How I built Drift](https://jarynweinel.com/projects/drift/) · [Installation](START-HERE.md) · [Theme](theme/drift) · [Plugin](plugin/drift-projects) · [Exporter](scripts/export.py)
 
@@ -59,6 +59,13 @@ The theme reads benchmarks.json by project slug. Update the measurement, task, s
 
 ## Engineering view
 
-The site root hosts /engineering/ and /projects/ alongside /drift/. The engineering folder contains the interactive walkthrough, structured project data and two captioned videos. The demos folder contains the course graph and the standalone survey planner. The static exporter includes these folders. Keep the existing React and Next demo builds when merging the archive. The PHP templates link to the same routes, so a WordPress host needs those static paths too.
+The site root hosts /engineering/ and /projects/ alongside /drift/. The engineering folder contains the interactive walkthrough, structured project data and two captioned videos. The demos folder contains the course graph, the standalone survey planner and three systems demos. The static exporter includes these folders. Keep the existing React and Next demo builds when merging the archive. The PHP templates link to the same routes, so a WordPress host needs those static paths too.
 
 After exporting, run python scripts/check.py. Compare the two résumé URLs and step through the filters at 320 and 1280 pixels. When a benchmark changes, update both the case study and engineering/data.js with the same workload and test notes.
+
+
+## Systems demos
+
+[PageSprout](https://jarynweinel.com/projects/pagesprout/) uses Rust compiled to WebAssembly with in-memory storage. [QueueHarbor](https://jarynweinel.com/projects/queueharbor/) shows a deterministic queue simulation. Its Python service runs locally. [Kernel Sketch](https://jarynweinel.com/projects/kernel-sketch/) runs five JavaScript experiments.
+
+To refresh these demos, run the corresponding repository tests and web builds first. Copy the contents of PageSprout/demo and QueueHarbor/demo into the matching lowercase project demo folders. For Kernel Sketch, copy index.html, lab.css, model.mjs and app.mjs. Keep the source checkout’s demos and the Pages checkout’s projects in sync. The WebAssembly file is required. Verify the three demos in an HTTP server after export.

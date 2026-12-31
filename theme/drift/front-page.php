@@ -24,7 +24,8 @@
 <section id="projects" class="block">
 <div class="lead"><h2>Selected projects<span>.</span></h2></div>
 <div class="cards">
-<?php $projects=new WP_Query(['post_type'=>'drift_project','post_status'=>'publish','posts_per_page'=>-1,'orderby'=>['menu_order'=>'ASC','date'=>'DESC']]);
+<?php $lab_results=['pagesprout'=>['Recovery and range checks','5,000 insertions'],'queueharbor'=>['Three-worker test','200 results verified'],'kernel-sketch'=>['Interactive experiments','5 operating systems labs']];
+$projects=new WP_Query(['post_type'=>'drift_project','post_status'=>'publish','posts_per_page'=>-1,'orderby'=>['menu_order'=>'ASC','date'=>'DESC']]);
 while($projects->have_posts()): $projects->the_post(); ?>
 <article class="project">
 <a class="art" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true"><?php drift_project_art(); ?></a>
@@ -34,6 +35,9 @@ while($projects->have_posts()): $projects->the_post(); ?>
 <div class="actions"><a class="primary" href="<?php the_permalink(); ?>">View project <span aria-hidden="true">→</span></a><?php if(get_post_field('post_name',get_the_ID())==='tilekin'): ?><a class="out" href="<?php echo esc_url(get_permalink().'#integrations'); ?>">MCP &amp; API <span aria-hidden="true">→</span></a><?php endif; drift_links(); ?></div>
 <?php if(get_post_field('post_name',get_the_ID())==='tilekin-desktop'): ?>
 <a class="result-link" href="<?php echo esc_url(get_permalink().'#release'); ?>"><span>Pixel comparison</span><strong>1,066 sheets matched</strong></a>
+<?php elseif(isset($lab_results[get_post_field('post_name',get_the_ID())])): ?>
+<?php $lab=$lab_results[get_post_field('post_name',get_the_ID())]; ?>
+<a class="result-link" href="<?php echo esc_url(get_permalink().'#checking'); ?>"><span><?php echo esc_html($lab[0]); ?></span><strong><?php echo esc_html($lab[1]); ?></strong></a>
 <?php elseif($result=drift_benchmark()): ?>
 <a class="result-link" href="<?php echo esc_url(get_permalink().'#performance'); ?>"><span><?php echo esc_html($result['task']); ?></span><strong><?php echo esc_html($result['before'].' → '.$result['after']); ?></strong></a>
 <?php endif; ?>

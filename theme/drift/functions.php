@@ -99,6 +99,6 @@ function drift_project_art(){
         echo '<img loading="lazy" width="640" height="360" src="'.esc_url(drift_asset('images/usi-pathfinder.svg')).'" alt="">';
         return;
     }
-    $name=in_array($slug,['drift','fiberscout','import-desk','localdictation','stockroom','source-notes','tilekin','tilekin-desktop'],true)?$slug:'cover';
+    $name=in_array($slug,['pagesprout','queueharbor','kernel-sketch','drift','fiberscout','import-desk','localdictation','stockroom','source-notes','tilekin','tilekin-desktop'],true)?$slug:'cover';
     echo '<img loading="lazy" width="640" height="360" src="'.esc_url(drift_asset('images/'.$name.'.png')).'" alt="">';
 }

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Kernel Sketch · Operating systems lab</title>
+    <link rel="stylesheet" href="./lab.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22%23347698%22%20stroke-width%3D%222%22%20aria-hidden%3D%22true%22%20viewBox%3D%220%200%2024%2024%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cpath%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20d%3D%22M6%206H18V18H6ZM10%2010H14V14H10ZM9%203V6M15%203V6M9%2018V21M15%2018V21M3%209H6M3%2015H6M18%209H21M18%2015H21%22%0A%20%20%20%20%20%20%20%20%20%20%20%20/%3E%3C/svg%0A%20%20%20%20%20%20%20%20%20%20%3E">
+</head>
+  <body>
+    <header>
+      <div>
+        <strong
+          ><svg aria-hidden="true" viewBox="0 0 24 24">
+            <path
+              d="M6 6H18V18H6ZM10 10H14V14H10ZM9 3V6M15 3V6M9 18V21M15 18V21M3 9H6M3 15H6M18 9H21M18 15H21"
+            /></svg
+          >Kernel Sketch</strong
+        ><a href="https://github.com/Jaryn2/Kernel-Sketch">View code ↗</a>
+      </div>
+    </header>
+    <main>
+      <nav aria-label="Experiment"></nav>
+      <small>Operating systems lab</small>
+      <h1></h1>
+      <p id="help"></p>
+      <div id="params"></div>
+      <div class="grid">
+        <section class="stage">
+          <div class="row between">
+            <small id="position"></small><small id="current"></small>
+          </div>
+          <div id="tape"></div>
+          <output id="note"></output>
+          <p id="detail"></p>
+          <input
+            aria-label="Trace position"
+            type="range"
+            id="seek"
+            min="1"
+            value="1"
+          />
+          <div class="row">
+            <button id="back">Back</button
+            ><button id="step" class="primary">Next step →</button
+            ><button id="all">Finish</button
+            ><button id="reset">First step</button>
+          </div>
+        </section>
+        <aside>
+          <h2>Final results</h2>
+          <p id="hint"></p>
+          <div id="stats"></div>
+          <button id="sample">Restore example</button>
+        </aside>
+      </div>
+      <footer>
+        All five models run in this tab. No installation or account needed. ·
+        <a href="https://jarynweinel.com/projects/kernel-sketch/"
+          >Project notes</a
+        >
+      </footer>
+    </main>
+    <script type="module" src="./app.mjs"></script>
+  </body>
+</html>
