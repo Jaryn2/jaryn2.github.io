@@ -32,7 +32,7 @@ function render(update = false) {
     .filter(visible)
     .map(
       (i) =>
-        `<button aria-pressed="${i === p}" data-id="${i.slug}"><img src="/drift/assets/images/${i.slug}.${i.slug==="usi-pathfinder"?"svg":"png"}" width="64" height="48" alt=""><span>${i.name}<em>${i.stat}</em></span></button>`,
+        `<button aria-pressed="${i === p}" data-id="${i.slug}"><img src="/drift/assets/images/${i.slug}.${i.slug === "usi-pathfinder" ? "svg" : "png"}" width="64" height="48" alt=""><span>${i.name}<em>${i.stat}</em></span></button>`,
     )
     .join("");
   for (const button of $("#list").children)
@@ -47,7 +47,7 @@ function render(update = false) {
   const bar = (label, n) =>
     `<div class="meter">${label}<div><i style="width:${(100 * parseFloat(n)) / Math.max(parseFloat(b.before), parseFloat(b.after))}%"></i></div><b>${n}</b></div>`;
   $("#study").innerHTML =
-    `<small>${p.cat} / ${p.stack}</small><h2 aria-live="polite">${p.name}</h2><p>${p.problem}</p>
+    `<small>${p.cat} / ${p.stack}</small><h2 aria-live="polite">${p.name}</h2><p class="summary">${p.summary}</p><p>${p.problem}</p>
  <nav>${p.demo ? `<a class="go" href="${link(p)}demo/">Try demo →</a>` : ""}<a href="${link(p)}">Case study</a>${p.repo ? `<a href="${p.repo}">Code ↗</a>` : ""}${p.slug === "fiberscout" ? '<a href="/projects/fiberscout/demo/route/">Plan a survey</a>' : ""}</nav>
  <h3>How it works</h3><nav class="flow" aria-label="Explore architecture">${p.steps.map((s, i) => `<button>${i + 1} · ${s}</button>`).join('<span aria-hidden="true">→</span>')}</nav><p id="explain" aria-live="polite"></p>
  <h3>${b.task}</h3>${bar(desktop ? "CPU" : "Before", b.before)}${bar(desktop ? "GPU" : "After", b.after)}

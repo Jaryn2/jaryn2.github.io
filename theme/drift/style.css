@@ -152,3 +152,11 @@ h2 span,.case h1 span{color:var(--pink)}
 .tilekin-api .routes dt{color:var(--pop)}
 .tilekin-api .references{display:flex;gap:16px 26px;flex-wrap:wrap}
 @media(max-width:680px){.tilekin-api .routes div{grid-template-columns:1fr}.tilekin-api code{font-size:13px}}
+
+.identity nav a{min-height:44px}
+.identity nav a[href="/engineering/"]{color:#ffbf7e}
+@media(max-width:540px) and (min-height:520px){
+ .identity nav{max-width:min(94vw,355px);column-gap:0;padding-inline:5px}
+ .identity nav>a{flex:1 1 28%;justify-content:center}
+ .identity nav>a:first-child,.identity nav>a:last-child{order:-1;flex:1 1 48%;border-bottom:1px solid #67386b}
+}

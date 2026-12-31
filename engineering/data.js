@@ -1,5 +1,7 @@
 const projects = [
   {
+    summary:
+      "A standalone Rust editor turns a single pixel tile into connected terrain for ten game engines.",
     slug: "tilekin-desktop",
     name: "Tilekin Desktop",
     repo: "https://github.com/Jaryn2/Tilekin-Desktop",
@@ -29,6 +31,8 @@ const projects = [
     },
   },
   {
+    summary:
+      "An order board lets warehouse workers report shortages and managers approve stock changes.",
     slug: "stockroom",
     name: "Stockroom",
     repo: "https://github.com/Jaryn2/stockroom",
@@ -58,6 +62,8 @@ const projects = [
     },
   },
   {
+    summary:
+      "A map combines public Census and FCC data to compare broadband rollout costs.",
     slug: "fiberscout",
     name: "FiberScout",
     repo: "",
@@ -87,6 +93,8 @@ const projects = [
     },
   },
   {
+    summary:
+      "A document search tool shows exact quotes and their line numbers for review.",
     slug: "source-notes",
     name: "Source Notes",
     repo: "https://github.com/Jaryn2/source-notes",
@@ -116,6 +124,8 @@ const projects = [
     },
   },
   {
+    summary:
+      "A background worker validates fleet readings and reports which rows need attention.",
     slug: "import-desk",
     name: "Import Desk",
     repo: "https://github.com/Jaryn2/import-desk",
@@ -145,6 +155,8 @@ const projects = [
     },
   },
   {
+    summary:
+      "A route explorer compares three graph searches on a model campus.",
     slug: "usi-pathfinder",
     name: "USI Pathfinder",
     repo: "https://github.com/Jaryn2/usi-pathfinder",
@@ -174,6 +186,8 @@ const projects = [
     },
   },
   {
+    summary:
+      "This WordPress theme publishes an interactive portfolio as static pages.",
     slug: "drift",
     name: "Drift",
     repo: "https://github.com/Jaryn2/jaryn2.github.io/tree/wordpress-source",
@@ -203,6 +217,8 @@ const projects = [
     },
   },
   {
+    summary:
+      "A Unity editor extension generates connected tiles and exports them directly to a palette.",
     slug: "tilekin",
     name: "Tilekin Studio",
     repo: "https://github.com/Jaryn2/Tilekin-Studio",
@@ -232,6 +248,8 @@ const projects = [
     },
   },
   {
+    summary:
+      "A Windows dictation tool transcribes speech locally and inserts text in the selected field.",
     slug: "localdictation",
     name: "LocalDictation",
     repo: "",
