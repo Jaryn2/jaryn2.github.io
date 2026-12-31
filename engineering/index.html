@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Engineering projects · Jaryn Weinel</title>
+    <meta
+      name="description"
+      content="Explore Jaryn Weinel’s software projects, interactive demos, test results and engineering notes."
+    />
+    <link rel="stylesheet" href="/drift/style.css" />
+    <link rel="stylesheet" href="hub.css" />
+    <link rel="icon" href="/drift/assets/images/car.svg" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to projects</a>
+    <header>
+      <a href="/"
+        ><img alt="" width="46" src="/drift/assets/images/car.svg" /> Jaryn
+        Weinel</a
+      >
+      <nav>
+        <a href="#notes">Field notes</a
+        ><a href="https://github.com/Jaryn2">GitHub</a
+        ><a href="/assets/Jaryn-Weinel-Resume.pdf" class="go">Résumé ↓</a>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="introbox">
+        <div>
+          <small>Software engineering · Internship</small>
+          <h1>Projects under the hood<span>.</span></h1>
+          <p>
+            I’m Jaryn, a computer science senior at the University of Southern
+            Indiana. I build tools for game developers and warehouse teams.
+          </p>
+          <p>
+            Graduating December 2027 · Open to relocation ·
+            <a href="mailto:jaryn04@gmail.com">Email me</a>
+          </p>
+        </div>
+      </div>
+      <nav aria-label="Filter projects" id="filters"></nav>
+      <div class="columns">
+        <nav id="list" aria-label="Choose a project"></nav>
+        <article id="study" aria-label="Selected project"></article>
+      </div>
+      <section id="trace">
+        <small>Code walkthrough · Python</small>
+        <h2>How a route gets shorter</h2>
+        <p>
+          Suppose the best known trip takes nine minutes. The current stop is
+          four minutes away and the next leg takes three. Step through the
+          update in <a href="/projects/usi-pathfinder/demo/">USI Pathfinder</a>.
+        </p>
+        <div class="walk">
+          <pre><code></code></pre>
+          <div>
+            <output aria-live="polite"></output>
+            <nav>
+              <button id="prev">Previous</button
+              ><button id="next">Next line →</button>
+            </nav>
+          </div>
+        </div>
+      </section>
+      <section>
+        <h2>Compare the projects</h2>
+        <div
+          class="scrolltable"
+          tabindex="0"
+          role="region"
+          aria-label="Project comparison"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th>Project</th>
+                <th>Focus</th>
+                <th>Stack</th>
+                <th>Result</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p>
+          Timings come from separate local tests. Open a project above for the
+          workload and method.
+        </p>
+      </section>
+      <section id="notes">
+        <small>Field notes</small>
+        <h2>Engineering decisions</h2>
+        <details open>
+          <summary>Why I kept the CPU renderer</summary>
+          <p>
+            Moving pixel work to the GPU looked promising. For four frames at a
+            16-pixel tile size, the CPU took 0.237 ms and the GPU took 1.707 ms
+            on the same M5. At 64 pixels the gap narrowed to 7.599 versus 8.784
+            ms. The GPU still lost.
+          </p>
+          <p>
+            I kept both paths. The next measurement I’d make is the cost of
+            getting pixels onto the device and back, separate from the shader. A
+            benchmark of the shader alone wouldn’t tell me how long a user
+            waits.
+            <a
+              href="https://github.com/Jaryn2/Tilekin-Desktop/blob/main/docs/engineering/bench.json"
+              >Inspect the samples</a
+            >
+          </p>
+        </details>
+        <details>
+          <summary>What picking boxes taught me about database reads</summary>
+          <p>
+            I wanted Stockroom to show every order and its contents in one
+            place. Fetching items once per order worked for a short list. With
+            100 orders it took 101 queries to draw a single board.
+          </p>
+          <p>
+            Now I fetch the page of orders first, keep those exact IDs and fetch
+            their lines together. That preserves empty orders and avoids pulling
+            in a newly created order between reads. The original test dropped
+            from 14.29 to 7.67 ms. The newer revision-based cache is a separate
+            change and wasn’t part of that measurement.
+            <a href="/projects/stockroom/#performance">Read the test method</a>
+          </p>
+        </details>
+        <details>
+          <summary>When a faster path takes more stops</summary>
+          <p>
+            Try BEC to UC with all paths open. Then close SCI–UC. Each step in
+            breadth-first search costs one hop, but the campus graph measures
+            minutes. A long edge and a short edge look identical to BFS.
+          </p>
+          <p>
+            For A*, I multiplied straight-line distance by the smallest minutes
+            per map unit on any edge. That gives a lower bound even with a
+            closure. I checked A* against Dijkstra for every ordered pair of
+            stops with each single closure and with all paths open.
+            <a href="/projects/usi-pathfinder/demo/">Try the comparison</a>
+          </p>
+        </details>
+      </section>
+      <section>
+        <small>Timeline</small>
+        <h2>From campus to code</h2>
+        <ol>
+          <li>
+            <b>2023–2025</b> · Studied at Purdue and competed in track and cross
+            country.
+          </li>
+          <li>
+            <b>2026</b> · Picked orders at Frito-Lay. That work inspired the
+            Stockroom project.
+          </li>
+          <li>
+            <b>Today</b> · Co-own DUCO Resale and study computer science at USI.
+          </li>
+          <li>
+            <b>December 2027</b> · Expected graduation, B.S. in Computer
+            Science.
+          </li>
+        </ol>
+      </section>
+      <footer>
+        Personal and course projects built with coding assistance.
+        <a href="/">Back to the highway ↑</a>
+      </footer>
+    </main>
+    <script src="data.js"></script>
+    <script src="hub.js"></script>
+  </body>
+</html>

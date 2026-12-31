@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>USI Pathfinder · Find a way across campus</title
+  ><link rel="stylesheet" href="lab.css" />
+  <main>
+    <header><b>USI Pathfinder</b>CS 311 · Graph algorithms</header>
+    <h1>Find a way across campus</h1>
+    <p>
+      Close a path and watch the search change. This is the course model, not a
+      navigation map.
+    </p>
+    <div class="controls">
+      <label>From<select id="start"></select></label
+      ><label>To<select id="end"></select></label
+      ><label>Close a path<select id="closed"></select></label
+      ><label
+        >Search<select id="algo">
+          <option>Dijkstra</option>
+          <option>A*</option>
+          <option>BFS</option>
+        </select></label
+      >
+    </div>
+    <div class="grid">
+      <section>
+        <svg
+          viewBox="-48 -45 636 485"
+          aria-label="Campus graph. Line labels are minutes."
+          role="img"
+        ></svg>
+        <div class="controls">
+          <button id="reset">Start over</button
+          ><button id="step" class="active">Next stop</button
+          ><button id="finish">Show result</button>
+        </div>
+        <div id="log" role="status"></div>
+      </section>
+      <aside>
+        <small>Route</small><output id="answer"></output>
+        <p id="route"></p>
+        <h2>Same trip, three searches</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Search</th>
+              <th>Min</th>
+              <th>Visited</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p id="why"></p>
+      </aside>
+    </div>
+  </main>
+  <script type="module" src="app.mjs"></script>
+</html>

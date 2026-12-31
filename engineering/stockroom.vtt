@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.000
+The sample warehouse starts with one open order.
+
+00:00:03.000 --> 00:00:06.000
+Pick available boxes. The order moves to the loading queue.
+
+00:00:06.000 --> 00:00:09.000
+Check the remaining stock by SKU and aisle.
+
+00:00:09.000 --> 00:00:12.000
+Check the activity history for the pick.

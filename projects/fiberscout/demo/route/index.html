@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>FiberScout · Plan a field survey</title
+  ><link rel="stylesheet" href="lab.css" />
+  <main>
+    <header><b>FiberScout</b>Ventura County · Planning</header>
+    <h1>Plan a field survey</h1>
+    <p>
+      Compare the order of tract visits using straight-line distance between
+      boundary box centers. Estimates exclude roads, terrain and the return
+      trip. Keep the first stop fixed.
+    </p>
+    <div class="controls">
+      <label>Starting tract<select id="start"></select></label
+      ><label
+        >Nearby stops, including start<input
+          id="count"
+          type="range"
+          min="3"
+          max="25"
+          value="9" /></label
+      ><button id="opt" aria-pressed="true">Optimize order</button>
+    </div>
+    <div class="grid">
+      <section>
+        <svg
+          viewBox="0 0 620 450"
+          role="img"
+          aria-label="Schematic of survey stops in visit order"
+        ></svg>
+        <p>North is up. Numbered circles show visit order.</p>
+      </section>
+      <aside>
+        <small id="caption"></small><output></output>
+        <p id="base"></p>
+        <h2>Itinerary</h2>
+        <ol></ol>
+      </aside>
+    </div>
+  </main>
+  <script type="module" src="app.mjs"></script>
+</html>
